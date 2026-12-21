@@ -8,7 +8,7 @@ How the landing page is built, and why. Measurements carry their date and condit
   - `app/(en)` serves `/`.
   - `app/(intl)/[locale]` serves `/ko/` and `/zh/`. Both are statically generated, and any other locale returns 404 (`dynamicParams = false`).
 - `trailingSlash: true` keeps the live site's URLs, so `/ko` redirects (308) to `/ko/`.
-- `app/(legacy)` holds the earlier v2 pages (`/aios`, `/devices`, `/devices/*`, `/private-phone`). Their layout sets `noindex, nofollow`, and the sitemap leaves them out. Don't link them from the landing page.
+- The earlier v2 pages (`/aios`, `/devices`, `/private-phone`) were removed with their assets; they never shipped, so nothing redirects them.
 - Language tags:
 
   | Page | `<html lang>` | hreflang | `og:locale` |

@@ -56,7 +56,6 @@ For precise design feedback, review mode outlines every section and sub-block wi
 ```
 app/(en)/            English root layout and page
 app/(intl)/[locale]/ Korean and Chinese root layout and page
-app/(legacy)/        the earlier v2 pages (/aios, /devices, /private-phone), noindex
 app/sitemap.ts       sitemap.xml with hreflang alternates
 app/robots.ts        robots.txt (mirrors the live rules)
 components/dots/     landing page sections and effects
