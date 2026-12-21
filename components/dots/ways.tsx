@@ -222,7 +222,10 @@ function Services({ locale }: { locale: Locale }) {
         <p className="t-lead col-span-12 text-ink-2 lg:col-span-6"><Rich text={t.lede} /></p>
       </div>
       <div className="shell mt-14">
-        <div className="flex h-[clamp(420px,40vw,580px)] gap-2.5 overflow-hidden rounded-[28px] max-lg:h-auto max-lg:flex-col" role="list">
+        {/* desktop: a fan of cards leaning at one angle (skew, so every corner
+            stays round; the contents are straightened back). Phones: plain
+            stacked cards. */}
+        <div className="flex h-[clamp(420px,40vw,580px)] gap-2.5 lg:px-4 max-lg:h-auto max-lg:flex-col" role="list">
           {serviceKeys.map((k, i) => {
             const on = i === active;
             const item = t.items[k];
@@ -232,21 +235,23 @@ function Services({ locale }: { locale: Locale }) {
                 role="listitem"
                 onPointerEnter={() => setActive(i)}
                 className={cn(
-                  "relative min-w-0 overflow-hidden rounded-[22px] transition-[flex-grow] duration-[900ms] ease-(--ease-out) max-lg:h-[340px] max-lg:shrink-0 max-lg:grow-0 max-lg:basis-auto",
+                  "relative min-w-0 overflow-hidden rounded-[22px] transition-[flex-grow] duration-[900ms] ease-(--ease-out) lg:-skew-x-3 max-lg:h-[340px] max-lg:shrink-0 max-lg:grow-0 max-lg:basis-auto",
                   on ? "grow-[5.2]" : "grow",
                   "basis-0",
                 )}
-                style={{ clipPath: "polygon(4% 0, 100% 0, 96% 100%, 0 100%)" }}
               >
                 <button type="button" aria-pressed={on} onClick={() => setActive(i)} onFocus={() => setActive(i)} className="absolute inset-0 z-10 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-signal">
                   <span className="sr-only">{item.title}</span>
                 </button>
-                <Image src={`/n/images/service-${k}.jpg`} alt="" fill sizes="(min-width: 1024px) 60vw, 92vw" className={cn("object-cover transition-[transform,filter] duration-[1.1s] ease-(--ease-out)", on ? "scale-100" : "scale-110 saturate-[0.6] max-lg:scale-100 max-lg:saturate-100")} />
-                <div className={cn("absolute inset-0 transition-opacity duration-700", on ? "bg-gradient-to-t from-ink/55 via-ink/0 to-ink/0" : "bg-ink/45", "max-lg:bg-none max-lg:bg-transparent")} />
+                {/* straightened back and widened so the skew leaves no gaps */}
+                <div className="absolute inset-0 lg:-inset-x-8 lg:skew-x-3">
+                  <Image src={`/n/images/service-${k}.jpg`} alt="" fill sizes="(min-width: 1024px) 60vw, 92vw" className={cn("object-cover transition-[transform,filter] duration-[1.1s] ease-(--ease-out)", on ? "scale-100" : "scale-110 saturate-[0.6] max-lg:scale-100 max-lg:saturate-100")} />
+                  <div className={cn("absolute inset-0 transition-opacity duration-700", on ? "bg-gradient-to-t from-ink/55 via-ink/0 to-ink/0" : "bg-ink/45", "max-lg:bg-none max-lg:bg-transparent")} />
+                </div>
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute bottom-8 left-1/2 origin-center -translate-x-1/2 whitespace-nowrap text-[1.125rem] font-bold tracking-[-0.02em] text-white transition-opacity duration-500 [writing-mode:vertical-rl] rotate-180 max-lg:hidden",
+                    "absolute bottom-8 left-1/2 origin-center -translate-x-1/2 whitespace-nowrap text-[1.125rem] font-bold tracking-[-0.02em] text-white transition-opacity duration-500 [writing-mode:vertical-rl] rotate-180 lg:skew-y-3 max-lg:hidden",
                     on ? "opacity-0" : "opacity-100 delay-300",
                   )}
                 >
@@ -254,7 +259,7 @@ function Services({ locale }: { locale: Locale }) {
                 </span>
                 <div
                   className={cn(
-                    "absolute bottom-6 left-8 right-8 max-w-[440px] rounded-[18px] bg-[rgb(245_244_240/0.9)] p-6 shadow-[0_20px_40px_-20px_rgb(0_0_0/0.45)] ring-1 ring-white/70 backdrop-blur-xl max-lg:rounded-[14px] max-lg:bg-[rgb(245_244_240/0.58)] max-lg:shadow-[0_20px_40px_-20px_rgb(0_0_0/0.45),inset_0_1px_0_rgb(255_255_255/0.7)] max-lg:ring-white/60 max-lg:backdrop-blur-2xl max-lg:backdrop-saturate-150 transition-[opacity,transform] duration-700 ease-(--ease-out) max-lg:bottom-4 max-lg:left-6 max-lg:right-4 max-lg:p-3.5",
+                    "absolute bottom-6 left-8 right-8 max-w-[440px] rounded-[18px] lg:skew-x-3 bg-[rgb(245_244_240/0.9)] p-6 shadow-[0_20px_40px_-20px_rgb(0_0_0/0.45)] ring-1 ring-white/70 backdrop-blur-xl max-lg:rounded-[14px] max-lg:bg-[rgb(245_244_240/0.58)] max-lg:shadow-[0_20px_40px_-20px_rgb(0_0_0/0.45),inset_0_1px_0_rgb(255_255_255/0.7)] max-lg:ring-white/60 max-lg:backdrop-blur-2xl max-lg:backdrop-saturate-150 transition-[opacity,transform] duration-700 ease-(--ease-out) max-lg:bottom-4 max-lg:left-6 max-lg:right-4 max-lg:p-3.5",
                     on ? "translate-y-0 opacity-100 delay-200" : "pointer-events-none translate-y-6 opacity-0 max-lg:translate-y-0 max-lg:opacity-100",
                   )}
                 >
