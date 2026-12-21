@@ -15,7 +15,7 @@ The dot is the brand: one dot is one person's Personal Data Node. Fields of dots
 ## Tone progression (top to bottom)
 Sections declare a tone; the page background eases between them (900 ms) as each section crosses the viewport middle. Light and dark alternate at two moments for contrast.
 1. Hero: paper #F5F4F0 (light)
-2. Three ways to build: sand #F1EBE2 (light)
+2. Three ways to build, one warm family that deepens a step per way: new devices sand #F1EBE2, existing devices deeper sand #EFE3D3, existing services rose clay #F2E1D8 (light). A three-dot marker (current way in red) sits above each way's heading and stays pinned while any of the three is on screen (`components/dots/way-marker.tsx`).
 3. aios: mist #E9EDF2 (light)
 4. Data security & Personal Data Nodes: ink #0E0E11 (dark)
 5. Proof & patents: bone #F4F3EF (light)

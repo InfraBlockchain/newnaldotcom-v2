@@ -5,7 +5,8 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "mo
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FadeUp, RevealWords } from "./reveal";
-import { Rich } from "./rich";
+import { WayKicker, WayRail } from "./way-marker";
+import { Rich, plain } from "./rich";
 import { cn } from "@/lib/utils";
 import { deviceKeys, landing, mockupKeys, serviceKeys, type Locale } from "@/content/landing";
 
@@ -107,6 +108,7 @@ function NewDevices({ locale }: { locale: Locale }) {
 
   const copy = (
     <div className="w-[min(380px,80vw)] shrink-0 pr-6">
+      <WayKicker index={0} />
       <RevealWords text={t.title} as="h3" className="t-h3 text-[clamp(2rem,2.8vw,2.75rem)]" />
       <p className="t-lead mt-5 text-ink-2"><Rich text={t.lede} /></p>
       <p className="t-small mt-8 max-w-[34ch]">{t.note}</p>
@@ -159,7 +161,7 @@ function ExistingDevices({ locale }: { locale: Locale }) {
   }, [touched, reduce]);
 
   return (
-    <section id="existing" data-tone="#e6e9ee" data-tone-deep="#d9dde4" data-tone-dot="rgb(13 13 16 / 0.14)" className="relative scroll-mt-20 py-[clamp(100px,12vw,180px)]">
+    <section id="existing" data-tone="#efe3d3" data-tone-deep="#e3d3be" data-tone-dot="rgb(60 40 20 / 0.16)" className="relative scroll-mt-20 py-[clamp(100px,12vw,180px)]">
       <Tabs
         value={value}
         onValueChange={(v) => { setValue(v); setTouched(true); }}
@@ -170,6 +172,7 @@ function ExistingDevices({ locale }: { locale: Locale }) {
             it. Phones: title, chips, then the image right under the chips,
             so a tap and the image it changes stay on one screen. */}
         <div className="col-span-12 lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:pl-10">
+          <WayKicker index={1} />
           <RevealWords text={t.title} as="h3" className="t-h3 text-[clamp(2rem,2.8vw,2.75rem)]" />
           <p className="t-lead mt-5 text-ink-2"><Rich text={t.lede} /></p>
         </div>
@@ -210,9 +213,12 @@ function Services({ locale }: { locale: Locale }) {
   const t = landing[locale].ways.services;
   const [active, setActive] = useState(0);
   return (
-    <section id="services" data-tone="#eceff4" data-tone-deep="#dfe4ec" data-tone-dot="rgb(13 13 16 / 0.14)" className="relative scroll-mt-20 pb-[clamp(110px,12vw,180px)]">
+    <section id="services" data-tone="#f2e1d8" data-tone-deep="#e6cdc1" data-tone-dot="rgb(70 35 25 / 0.16)" className="relative scroll-mt-20 pb-[clamp(110px,12vw,180px)]">
       <div className="shell grid grid-cols-12 gap-6">
-        <RevealWords text={t.title} as="h3" className="t-h3 col-span-12 text-[clamp(2rem,2.8vw,2.75rem)] lg:col-span-6" />
+        <div className="col-span-12 lg:col-span-6">
+          <WayKicker index={2} />
+          <RevealWords text={t.title} as="h3" className="t-h3 text-[clamp(2rem,2.8vw,2.75rem)]" />
+        </div>
         <p className="t-lead col-span-12 text-ink-2 lg:col-span-6"><Rich text={t.lede} /></p>
       </div>
       <div className="shell mt-14">
@@ -274,6 +280,10 @@ export function Ways({ locale }: { locale: Locale }) {
       </section>
       <ExistingDevices locale={locale} />
       <Services locale={locale} />
+      <WayRail
+        label={landing[locale].nav.ways}
+        titles={[landing[locale].ways.devices.title, landing[locale].ways.existing.title, landing[locale].ways.services.title].map(plain)}
+      />
     </>
   );
 }
