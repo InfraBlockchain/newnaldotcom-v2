@@ -1,4 +1,4 @@
-// Verbatim copy per docs/spec/07-ufo.md §7 (Figma 405:460, extracted 2026-07-16).
+// Verbatim copy per docs/archive/2026-07-v2/spec/07-ufo.md §7 (Figma 405:460, extracted 2026-07-16).
 // Do not paraphrase.
 export const ufoContent = {
   subnav: { name: "UFO", tagline: "AI Outside-World Companion", chapter: "Chapter · Out in the World", cta: "Get UFO" },

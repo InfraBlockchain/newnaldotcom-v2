@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif, Inter, Syne } from "next/font/google";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
-import "./globals.css";
+import "./legacy.css";
 
 const instrumentSerif = Instrument_Serif({
   variable: "--font-display",
@@ -42,6 +42,8 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: { default: "Newnal", template: "%s · Newnal" },
   description: "Intelligence that truly knows you. Data under your control.",
+  // unreleased v2 pages: reachable, never indexed
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
