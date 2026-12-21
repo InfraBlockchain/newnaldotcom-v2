@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The N from the official Newnal wordmark on a rounded tile. Light browser
+       themes get an ink tile; dark themes get a paper tile so it never sinks
+       into a dark tab bar. A thin same-colour stroke thickens the N slightly
+       so its stems hold at 16 px. -->
+  <style>
+    .tile { fill: #0d0d10; }
+    .n { fill: #f5f4f0; stroke: #f5f4f0; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #f5f4f0; }
+      .n { fill: #0d0d10; stroke: #0d0d10; }
+    }
+  </style>
+  <rect class="tile" width="64" height="64" rx="15"/>
+  <path class="n" stroke-width="3.2" stroke-linejoin="miter" transform="translate(18.008 10.286) scale(0.35481)" d="M0 114.75V7.65002H11.628L68.1615 95.3955V7.65002H78.8715V114.75H67.32L10.71 27.0045V114.75H0Z"/>
+</svg>
