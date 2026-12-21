@@ -24,7 +24,7 @@ export function Hero({ locale }: { locale: Locale }) {
             as="h1"
             immediate
             text={t.hero.title}
-            className="text-[clamp(2.6rem,4.6vw,5rem)] font-[820] max-sm:text-[clamp(1.85rem,8.6vw,2.4rem)] max-sm:leading-[1] leading-[0.95] tracking-[-0.052em] text-ink hero-title"
+            className="text-[clamp(1.95rem,3.45vw,3.75rem)] font-[560] max-sm:text-[clamp(1.4rem,6.45vw,1.8rem)] max-sm:leading-[1.08] leading-[1.02] tracking-[-0.042em] text-ink hero-title"
             stagger={0.028}
             duration={0.7}
           />

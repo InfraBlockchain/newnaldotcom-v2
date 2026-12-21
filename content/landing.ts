@@ -80,8 +80,8 @@ const en = {
   },
   nav: { aios: "aios", ways: "Build", data: "Data", proof: "Proof", partners: "Partners", contact: "Contact", cta: "Partnership inquiries", menu: "Menu", language: "Language" },
   hero: {
-    title: "Now, any company can build AI devices and services powered by customer data.",
-    lede: "Newnal's AI operating system, {aios}, manages personal data and supports new AI devices, existing devices, and existing services.",
+    title: "Now any company can build AI devices and services on personal data, with each person's permission.",
+    lede: "Newnal's AI operating system, {aios}, keeps personal data with the people it belongs to. Build new AI devices, run it on existing ones, or connect the services you already have.",
     cta: "Learn more",
   },
   ways: {
