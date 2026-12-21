@@ -176,9 +176,10 @@ export function Header({ locale }: { locale: Locale }) {
                   </a>
                 ))}
               </nav>
-              <div className="mt-10 flex gap-2">
+              {/* the footer's three-way switch, on the light panel */}
+              <div className="mt-10 grid grid-cols-3 gap-1 rounded-full bg-ink/5 p-1 ring-1 ring-ink/8">
                 {locales.map((l) => (
-                  <LocaleLink key={l} href={localePath[l]} hrefLang={l} className={cn("rounded-full px-3.5 py-2 text-sm font-semibold", l === locale ? "bg-ink text-white" : "bg-ink/6")}>
+                  <LocaleLink key={l} href={localePath[l]} hrefLang={l} aria-current={l === locale ? "true" : undefined} className={cn("flex min-h-11 items-center justify-center whitespace-nowrap rounded-full px-2 text-sm font-semibold", l === locale ? "bg-ink text-white" : "text-ink/70")}>
                     <span lang={htmlLang[l]}>{localeLabel[l]}</span>
                   </LocaleLink>
                 ))}

@@ -57,9 +57,9 @@ export function Hero({ locale }: { locale: Locale }) {
                   <dt className="sr-only">{stat.label}</dt>
                   <dd className="flex items-baseline gap-1 text-ink max-md:flex-wrap max-md:gap-x-0.5">
                     <span className="t-pixel whitespace-nowrap text-[2rem] leading-none max-md:text-[min(1.25rem,calc(100cqi/var(--ems)))]" style={{ "--ems": statEms(stat.value, stat.suffix) } as CSSProperties}>{stat.value.toLocaleString("en-US")}{stat.suffix}</span>
-                    {stat.unit && <span className="whitespace-nowrap text-sm font-semibold text-muted max-md:text-[0.625rem]">{stat.unit}</span>}
+                    {stat.unit && <span className="whitespace-nowrap text-sm font-semibold text-muted max-md:text-[0.6875rem] max-md:leading-tight">{stat.unit}</span>}
                   </dd>
-                  <p className="mt-2 whitespace-nowrap text-[0.8125rem] font-medium text-muted max-md:mt-1 max-md:whitespace-normal max-md:text-[0.6875rem] max-md:leading-tight">{stat.label}</p>
+                  <p className="mt-2 whitespace-nowrap text-[0.8125rem] font-medium text-muted max-md:mt-0.5 max-md:whitespace-normal max-md:text-[0.6875rem] max-md:leading-tight">{stat.label}</p>
                 </div>
               ))}
               {/* phones show the patents in the Proof section instead */}
