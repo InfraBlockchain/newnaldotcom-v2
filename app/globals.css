@@ -5,7 +5,7 @@
 
 /* ------------------------------------------------------------------ */
 /* Newnal "dots" system                                                */
-/* Light only. Ink on paper, one signal red taken from the aios UI     */
+/* Light only. Ink on paper, one signal blue, newnal.com's #0A84FF    */
 /* rings. The page tone is set by ToneController as sections pass.     */
 /* ------------------------------------------------------------------ */
 
@@ -15,8 +15,8 @@
   --muted: #5d5d66;
   --faint: #8b8b94;
   --hair: rgb(13 13 16 / 0.09);
-  --signal: #e2372c;
-  --signal-ink: #b8241b; /* signal for small text, 4.6:1 on paper */
+  --signal: #0a84ff; /* newnal.com's accent: dots, marks, dark sections (5.3:1 on ink) */
+  --signal-ink: #0067d6; /* small text (4.9:1 on paper) and white text on blue (5.4:1) */
 
   /* Page tone, interpolated by ToneController. */
   --tone: #f5f4f0;
@@ -116,7 +116,7 @@
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: var(--signal);
+    background: var(--signal-ink);
     color: #fff;
   }
   :focus-visible {

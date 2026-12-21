@@ -18,7 +18,7 @@ export function WayDots({ index, className }: { index: number; className?: strin
           key={id}
           className={cn(
             "size-2 rounded-full transition-all duration-500 ease-(--ease-out)",
-            i === index ? "bg-signal shadow-[0_0_0_4px_rgb(226_55_44/0.16)]" : "ring-[1.5px] ring-ink/25 ring-inset",
+            i === index ? "bg-signal shadow-[0_0_0_4px_rgb(10_132_255/0.16)]" : "ring-[1.5px] ring-ink/25 ring-inset",
           )}
         />
       ))}

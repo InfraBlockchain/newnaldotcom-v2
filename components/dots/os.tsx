@@ -72,7 +72,7 @@ export function OS({ locale }: { locale: Locale }) {
               <DotOrbit
                 className="absolute inset-0"
                 colorBack="#e3e8ef"
-                colors={["#0d0d10", "#5d5d66", "#b8bcc4", "#e2372c"]}
+                colors={["#0d0d10", "#5d5d66", "#b8bcc4", "#0a84ff"]}
                 stepsPerColor={2}
                 size={0.42}
                 sizeRange={0.5}
@@ -100,8 +100,7 @@ export function OS({ locale }: { locale: Locale }) {
             <p className="t-body text-[1.1875rem]"><Rich text={t.p1} /></p>
             <p className="t-body text-[1.1875rem]"><Rich text={t.p2} /></p>
           </FadeUp>
-          <FadeUp className="mt-10 flex items-start gap-4 border-t border-hair pt-8" delay={0.25}>
-            <span className="mt-2 size-2.5 shrink-0 rounded-full bg-signal" />
+          <FadeUp className="mt-10 border-t border-hair pt-8" delay={0.25}>
             <p className="t-lead font-semibold text-ink"><Rich text={t.runs} /></p>
           </FadeUp>
         </div>

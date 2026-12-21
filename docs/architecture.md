@@ -98,7 +98,7 @@ Media sources are encoded for their display size, measured against the original 
 ## Accessibility
 
 - Touch targets: the `.hit` utility gives small links a 44 px hit area without moving the layout.
-- White text on signal red uses `#D9332A` (4.7:1). The brand red `#E2372C` is 4.36:1 and fails AA for body text.
+- White text on the accent uses `#0067D6` (5.4:1). newnal.com's blue `#0A84FF` is 3.65:1 under white and 3.31:1 on paper, so it is kept for dots, marks and the dark sections (5.3:1).
 - `prefers-reduced-motion` turns off the reveals, the count-up and smooth scrolling.
 - Focus is always visible (2 px ink outline).
 

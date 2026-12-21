@@ -11,7 +11,7 @@ const buttonVariants = cva(
         default: "bg-ink text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_10px_24px_-12px_rgb(13_13_16/0.55)] hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_18px_34px_-14px_rgb(13_13_16/0.6)]",
         glass: "glass text-ink hover:-translate-y-0.5 hover:bg-white/80",
         paper: "bg-[#f5f4f0] text-ink shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)] hover:-translate-y-0.5 hover:bg-white",
-        signal: "bg-[#d9332a] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_12px_28px_-12px_rgb(226_55_44/0.7)] hover:-translate-y-0.5 hover:bg-[#cf2f26]",
+        signal: "bg-[#0067d6] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_12px_28px_-12px_rgb(10_132_255/0.6)] hover:-translate-y-0.5 hover:bg-[#005fc5]",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:

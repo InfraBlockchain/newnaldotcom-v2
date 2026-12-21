@@ -32,7 +32,7 @@ const logo = readFileSync(join(root, "public/n/images/newnal-logo-clean.svg"), "
   .replace(/fill="[^"]*"/g, 'fill="#0d0d10"');
 
 // Deterministic dot field: a grid that thickens and darkens toward the right,
-// a few signal-red Personal Data Nodes, and one dotted "permitted call" line.
+// a few signal-blue Personal Data Nodes, and one dotted "permitted call" line.
 function rng(seed) {
   return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
 }
@@ -58,7 +58,7 @@ function field() {
     [954, 477],
     [834, 531],
   ];
-  const red = "#e2372c";
+  const red = "#0a84ff"; // newnal.com's accent
   const [a, b] = [nodes[1], nodes[3]];
   let line = "";
   const n = 18;
@@ -107,7 +107,7 @@ function page(locale) {
     word-break: ${locale === "ko" ? "keep-all" : "normal"}; line-break: strict; text-wrap: balance; }
   .foot { position: absolute; left: 72px; right: 72px; bottom: 56px; display: flex; align-items: baseline; justify-content: space-between; }
   .aios { font: 500 44px/1 GeistPixel, monospace; color: #0d0d10; letter-spacing: -0.01em; }
-  .aios i { display: inline-block; width: 9px; height: 9px; margin-left: 10px; border-radius: 50%; background: #e2372c; vertical-align: 0.12em; }
+  .aios i { display: inline-block; width: 9px; height: 9px; margin-left: 10px; border-radius: 50%; background: #0a84ff; vertical-align: 0.12em; }
   .url { font: 600 19px/1 Geist, sans-serif; color: #0d0d10; letter-spacing: -0.01em; background: rgb(245 244 240 / 0.85); padding: 8px 14px; border-radius: 999px; }
   </style></head><body>
   <div class="wash"></div>

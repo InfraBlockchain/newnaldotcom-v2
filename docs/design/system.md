@@ -1,6 +1,6 @@
 # Newnal visual system: "everything is better with dots"
 
-The dot is the brand: one dot is one person's Personal Data Node. Fields of dots carry the story; a few signal-red dots (the color of the aios UI rings) mark permitted access.
+The dot is the brand: one dot is one person's Personal Data Node. Fields of dots carry the story; a few signal-blue dots (newnal.com's accent) mark permitted access.
 
 ## Type (three families)
 - Geist Sans for all Latin text. Geist Pixel Circle (dot matrix) for the `aios` wordmark, big numbers and the dot wordmark moments. Pretendard for Korean: a 62 KB subset of the Hangul the site uses, next in the stack after Geist. Chinese uses the system Simplified Chinese face (PingFang SC / Microsoft YaHei / Noto Sans SC) and skips Pretendard, whose hanja would mix with it. Font loading details: docs/architecture.md.
@@ -27,10 +27,10 @@ Sections declare a tone; the page background eases between them (900 ms) as each
 - Glass only on chrome and floating panels (header, captions over photos, docked panels): white 56-78% tint, 22-28 px blur, 1 px white edge, inner top highlight, layered soft shadow. On dark sections: ink 55% tint with a 1 px white-12% edge. Never on primary reading areas.
 - Relief (soft neumorphism) for touchable cards on light tones: raised from the page tone with a white top-left and warm-grey bottom-right shadow; pressed state insets.
 - Corners: 14 px for cards, full round for buttons and the header pill. Hairlines at ink 9%.
-- Color: ink #0D0D10 on light tones, paper on dark. One accent, signal #E2372C, for dots, active states and focus moments only; signal-ink #B8241B for small red text. Surfaces that carry white text use #D9332A (4.7:1, passes AA), because white on #E2372C is 4.36:1.
+- Color: ink #0D0D10 on light tones, paper on dark. One accent, signal blue #0A84FF (newnal.com's), for dots, active states and focus moments only; signal-ink #0067D6 for small blue text and for surfaces that carry white text (5.4:1; white on #0A84FF is 3.65:1). Red belongs to Stanford: Cardinal #8C1515 in the conference band only.
 
 ## Shaders and canvas
-- Hero: canvas dot field (wave, pointer lens, red nodes, dotted "permitted call" line, tilts back on scroll).
+- Hero: canvas dot field (wave, pointer lens, blue nodes, dotted "permitted call" line, tilts back on scroll).
 - aios: Paper DotOrbit inside a circular ring behind the pixel wordmark.
 - Data: canvas scrub from "company server" (all dots in one block, one breach lights all of them) to "Personal Data Nodes" (dots in their own cells, a breach lights one).
 - Footer: the Newnal wordmark resampled into dots that react to the pointer.

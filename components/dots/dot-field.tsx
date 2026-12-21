@@ -4,12 +4,12 @@ import { useEffect, useRef } from "react";
 
 // The hero field: every dot is one person's Personal Data Node.
 // A slow wave moves through the field, the pointer lenses it, and a few
-// nodes glow signal red. The nearest red node draws a dotted line to the
+// nodes glow signal blue. The nearest blue node draws a dotted line to the
 // pointer, the way a service calls only the node it was permitted.
 // On scroll the plane tilts back into perspective.
 
 const INK = [13, 13, 16];
-const RED = [226, 55, 44];
+const ACCENT = [10, 132, 255];
 const BUCKETS = 10;
 
 function smoothstep(a: number, b: number, x: number) {
@@ -117,24 +117,24 @@ export function DotField({ className }: { className?: string }) {
         ctx.fill(buckets[b]);
       }
 
-      // Red nodes with ripples.
+      // Blue nodes with ripples.
       let nearest: { x: number; y: number; d: number } | null = null;
       for (const n of nodes) {
         const q = project(ox + n.i * spacing, oy + n.j * spacing, tilt);
         if (q.y < 150 || q.y > h - 140) continue;
         const cycle = ((t * 0.32 + n.phase / (Math.PI * 2)) % 1 + 1) % 1;
         const fade = 1 - smoothstep(0.55, 0.95, p);
-        ctx.fillStyle = `rgba(${RED.join(",")},${0.95 * fade})`;
+        ctx.fillStyle = `rgba(${ACCENT.join(",")},${0.95 * fade})`;
         ctx.beginPath();
         ctx.arc(q.x, q.y, 3.4 * q.s, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = `rgba(${RED.join(",")},${0.55 * fade})`;
+        ctx.strokeStyle = `rgba(${ACCENT.join(",")},${0.55 * fade})`;
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.arc(q.x, q.y, 7.5 * q.s, 0, Math.PI * 2);
         ctx.stroke();
         if (!reduce) {
-          ctx.strokeStyle = `rgba(${RED.join(",")},${(1 - cycle) * 0.35 * fade})`;
+          ctx.strokeStyle = `rgba(${ACCENT.join(",")},${(1 - cycle) * 0.35 * fade})`;
           ctx.beginPath();
           ctx.arc(q.x, q.y, (8 + cycle * 34) * q.s, 0, Math.PI * 2);
           ctx.stroke();
@@ -148,7 +148,7 @@ export function DotField({ className }: { className?: string }) {
       if (nearest) {
         const steps = Math.max(2, Math.floor(nearest.d / 9));
         const k = 1 - nearest.d / 260;
-        ctx.fillStyle = `rgba(${RED.join(",")},${0.85 * k})`;
+        ctx.fillStyle = `rgba(${ACCENT.join(",")},${0.85 * k})`;
         for (let s = 1; s < steps; s++) {
           const u = s / steps;
           const flow = (u + t * 0.8) % 1;

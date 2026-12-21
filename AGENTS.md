@@ -25,7 +25,7 @@ Rules for coding agents working in this repository. Read [README.md](README.md) 
 - Facts must be in the server HTML. Don't render a key fact (a number, a definition, a contact detail) only on the client; animate from the real value instead (see `CountUp`).
 - Structured data and metadata read from `content/landing.ts` and `lib/site.ts`. Don't type a fact a second time.
 - Fonts: never give `next/font` a generic `fallback` (`system-ui`, `sans-serif`): it lands inside the CSS variable ahead of Pretendard. Chinese must not use Pretendard.
-- White text on red: red buttons use `#D9332A`, the conference band uses Stanford Cardinal `#8C1515`; never the brand `#E2372C` (contrast). Small links get `.hit` for a 44 px touch area.
+- Accent: newnal.com's blue `#0A84FF` for dots, marks and dark sections; `#0067D6` for small blue text and under white text (white on `#0A84FF` is 3.65:1). Red is Stanford's only: the conference band uses Stanford Cardinal `#8C1515`, nowhere else. Small links get `.hit` for a 44 px touch area.
 - Respect `prefers-reduced-motion` in any new animation.
 - New media: photos as high-quality JPEG (`ffmpeg -q:v 2`), PNG only when transparency is needed; muted videos as H.264 without an audio track (`-an -crf 24 -movflags +faststart`). See docs/architecture.md, Performance.
 - Keep the URLs: `/`, `/ko/`, `/zh/` with trailing slashes, PDFs under `/docs/`. They match the live site.
