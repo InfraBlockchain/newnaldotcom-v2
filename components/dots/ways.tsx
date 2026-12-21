@@ -38,8 +38,7 @@ function WaysIntro({ locale }: { locale: Locale }) {
         </FadeUp>
         {/* the section's promise, set as a readable statement (it used to be a
             ghost ticker that slid past half-read and never showed on phones) */}
-        <FadeUp className="col-span-12 mt-[clamp(24px,4vw,56px)] flex items-baseline gap-4 max-md:gap-3" delay={0.3}>
-          <span aria-hidden className="size-3 shrink-0 translate-y-[-0.12em] rounded-full bg-signal shadow-[0_0_0_5px_rgb(226_55_44/0.16)] max-md:size-2.5" />
+        <FadeUp className="col-span-12 mt-[clamp(24px,4vw,56px)]" delay={0.3}>
           <p className="max-w-[28ch] text-[clamp(1.5rem,3vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.035em] text-ink">{t.sub}</p>
         </FadeUp>
       </div>

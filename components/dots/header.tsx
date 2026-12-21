@@ -171,7 +171,7 @@ export function Header({ locale }: { locale: Locale }) {
               <NewnalLogo className="h-5 w-auto" />
               <nav className="mt-12 flex flex-col gap-1">
                 {[{ id: "devices", label: t.nav.ways }, ...links].map((l) => (
-                  <a key={l.id} href={`#${l.id}`} className="py-2 text-[2rem] font-extrabold tracking-[-0.04em]">
+                  <a key={l.id} href={`#${l.id}`} className="py-2.5 text-[1.375rem] font-semibold tracking-[-0.025em] text-ink">
                     {l.id === "aios" ? <span className="aios">aios</span> : plain(l.label)}
                   </a>
                 ))}
@@ -201,7 +201,7 @@ function ScrollProgress({ shown }: { shown: boolean }) {
   const smooth = useSpring(scrollYProgress, { stiffness: 220, damping: 34, mass: 0.3 });
   return (
     <span aria-hidden className={cn("pointer-events-none absolute inset-x-7 bottom-[3px] h-[2px] transition-opacity duration-500", shown ? "opacity-100" : "opacity-0")}>
-      <span className="absolute inset-0 bg-[radial-gradient(circle,currentColor_0.7px,transparent_1.1px)] bg-[size:6px_2px] bg-repeat-x opacity-25" />
+      <span className="absolute inset-0 bg-[radial-gradient(circle,currentColor_0.7px,transparent_1.1px)] bg-[size:6px_2px] bg-repeat-x opacity-[0.12]" />
       <motion.span style={{ scaleX: reduce ? scrollYProgress : smooth }} className="absolute inset-0 origin-left rounded-full bg-signal" />
     </span>
   );

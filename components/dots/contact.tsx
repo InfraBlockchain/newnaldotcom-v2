@@ -49,11 +49,11 @@ export function Contact({ locale }: { locale: Locale }) {
         <p className="col-span-12 text-[0.9375rem] leading-relaxed text-white/60 max-md:text-[0.875rem] lg:col-span-5"><Rich text={t.footer.about} strong="font-semibold text-white" /></p>
         <div className="col-span-12 sm:col-span-6 sm:col-start-7 lg:col-span-3 lg:col-start-10">
           <p className="text-[0.8125rem] font-semibold text-white/45">{t.nav.language}</p>
-          {/* phones: a three-way switch on one line */}
-          <ul className="mt-3 space-y-2 max-md:grid max-md:grid-cols-3 max-md:gap-1 max-md:space-y-0 max-md:rounded-full max-md:bg-white/[0.04] max-md:p-1 max-md:ring-1 max-md:ring-white/10">
+          {/* a three-way switch on one line, the same on every size (and in the phone menu) */}
+          <ul className="mt-3 grid max-w-[340px] grid-cols-3 gap-1 rounded-full bg-white/[0.04] p-1 ring-1 ring-white/10">
             {locales.map((l) => (
               <li key={l}>
-                <LocaleLink href={localePath[l]} hrefLang={l} aria-current={l === locale ? "true" : undefined} className={cn("hit text-[0.9375rem] font-medium max-md:flex max-md:min-h-11 max-md:items-center max-md:justify-center max-md:rounded-full max-md:text-[0.875rem]", l === locale ? "text-white max-md:bg-white max-md:text-ink" : "text-white/60 hover:text-white")}>
+                <LocaleLink href={localePath[l]} hrefLang={l} aria-current={l === locale ? "true" : undefined} className={cn("flex min-h-11 items-center justify-center whitespace-nowrap rounded-full px-2 text-[0.875rem] font-medium transition-colors", l === locale ? "bg-white text-ink" : "text-white/60 hover:bg-white/[0.06] hover:text-white")}>
                   <span lang={htmlLang[l]}>{localeLabel[l]}</span>
                 </LocaleLink>
               </li>

@@ -67,7 +67,7 @@ export function Roles({ locale }: { locale: Locale }) {
           <p className="t-lead text-ink">{t.p1}</p>
         </FadeUp>
         <FadeUp className="col-span-12 lg:col-span-4 lg:col-start-9" delay={0.1}>
-          <p className="t-body flex gap-3"><span className="mt-2.5 size-2 shrink-0 rounded-full bg-signal" /><span><Rich text={t.p2} /></span></p>
+          <p className="t-body"><Rich text={t.p2} /></p>
         </FadeUp>
       </div>
     </section>
