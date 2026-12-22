@@ -73,13 +73,13 @@ export function Proof({ locale }: { locale: Locale }) {
         <Accordion type="multiple" className="col-span-12 lg:col-span-8">
           {t.groups.map((g, gi) => (
             <AccordionItem key={g.title} value={`g${gi}`} className="border-hair">
-              <AccordionTrigger className="group items-center gap-6 rounded-none py-7 hover:no-underline **:data-[slot=accordion-trigger-icon]:size-5 **:data-[slot=accordion-trigger-icon]:text-ink">
-                <span className="flex flex-1 items-start gap-5">
+              <AccordionTrigger className="group items-center gap-6 max-[360px]:gap-3 rounded-none py-7 hover:no-underline **:data-[slot=accordion-trigger-icon]:size-5 **:data-[slot=accordion-trigger-icon]:text-ink">
+                <span className="flex flex-1 items-start gap-5 max-[360px]:gap-3">
                   <span className="mt-1.5 flex w-9 shrink-0 flex-wrap gap-1" aria-hidden>
                     {g.items.map((_, i) => <span key={i} className="size-1.5 rounded-full bg-ink/25 transition-colors group-hover:bg-signal" />)}
                   </span>
                   <span>
-                    <span className="block text-[1.375rem] font-bold leading-tight tracking-[-0.025em] text-ink">{g.title}</span>
+                    <span className="block text-[1.375rem] max-[360px]:text-[1.25rem] font-bold leading-tight tracking-[-0.025em] text-ink">{g.title}</span>
                     <span className="mt-1.5 block text-[0.9375rem] font-normal leading-snug text-muted">{g.body}</span>
                   </span>
                 </span>
