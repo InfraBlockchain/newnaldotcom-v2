@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { DotField } from "./dot-field";
 import { FadeUp, RevealWords } from "./reveal";
 import { TypeLede } from "./type-lede";
+import { WatchVideo } from "./watch-video";
 import { landing, partnerLogos, type Locale } from "@/content/landing";
 
 export function Hero({ locale }: { locale: Locale }) {
@@ -18,8 +19,12 @@ export function Hero({ locale }: { locale: Locale }) {
       <div aria-hidden className="absolute inset-y-0 left-0 -z-10 w-[62%] max-md:w-full max-md:opacity-50 bg-[linear-gradient(90deg,var(--tone)_0%,rgb(245_244_240/0.86)_55%,transparent_100%)]" />
 
       <div className="shell flex min-h-[max(100svh,820px)] flex-col pt-[clamp(140px,17vh,190px)] md:pt-[clamp(190px,25vh,270px)]">
+        {/* the keynote film, centred above the headline */}
+        <FadeUp delay={0.2} className="mb-[clamp(28px,6vh,64px)] flex justify-center max-md:mt-auto max-md:mb-7">
+          <WatchVideo label={t.hero.video} title={t.hero.videoTitle} />
+        </FadeUp>
         {/* on phones the block sits low, under open dot field */}
-        <div className="max-w-[1000px] md:max-w-[min(1000px,72vw)] max-md:mt-auto">
+        <div className="max-w-[1000px] md:max-w-[min(1000px,72vw)]">
           <RevealWords
             as="h1"
             immediate

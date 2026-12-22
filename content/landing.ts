@@ -14,6 +14,12 @@ export const htmlLang: Record<Locale, string> = { en: "en", ko: "ko", zh: "zh-Ha
 export const deviceKeys = ["seniors", "children", "fans", "sports", "pets", "wellness", "gamers", "business"] as const;
 export const mockupKeys = ["tv", "fridge", "watch", "car", "glasses", "xr"] as const;
 export const serviceKeys = ["finance", "contact-center", "healthcare", "insurance", "commerce"] as const;
+// the 60-second keynote film, hosted on R2 (newnal-media bucket)
+export const heroVideo = {
+  src: "https://pub-b813a4149fe84563962d1bb450855eb6.r2.dev/video/newnal-aios-60s.mp4",
+  poster: "https://pub-b813a4149fe84563962d1bb450855eb6.r2.dev/video/newnal-aios-60s-poster.jpg",
+  seconds: 60,
+} as const;
 export const partnerLogos = [
   { key: "kdca", alt: "KDCA" },
   { key: "mofa", alt: "Ministry of Foreign Affairs of Korea" },
@@ -83,6 +89,8 @@ const en = {
     title: "Now any company can build AI devices and services on personal data, with each person's permission.",
     lede: "Newnal's AI operating system, {aios}, keeps personal data with the people it belongs to. Build new AI devices, run it on existing ones, or connect the services you already have.",
     cta: "Learn more",
+    video: "Watch video",
+    videoTitle: "Newnal aios keynote film",
   },
   ways: {
     title: "{aios} for AI Devices and AI Services",
@@ -260,6 +268,8 @@ const ko: LandingCopy = {
     title: "이제 어느 기업이든 고객 데이터를 활용한 AI 디바이스와 AI 서비스를 만들 수 있습니다.",
     lede: "Newnal의 자체 AI 운영체제인 {aios}는 개인 데이터 관리를 담당하고, 새 디바이스 개발, 기존 디바이스 탑재, 그리고 기존 서비스 연동까지 지원합니다.",
     cta: "더 알아보기",
+    video: "Watch video",
+    videoTitle: "Newnal aios 키노트 영상",
   },
   ways: {
     title: "{aios}로 만드는 AI 디바이스와 AI 서비스",
@@ -432,6 +442,8 @@ const zh: LandingCopy = {
     title: "如今，任何企业都可以基于用户数据，开发 AI 设备并提供 AI 服务。",
     lede: "Newnal 自主研发的 AI 操作系统 {aios} 负责管理个人数据，支持开发新设备、适配现有设备，并可与现有服务进行集成。",
     cta: "了解更多",
+    video: "Watch video",
+    videoTitle: "Newnal aios 发布会影片",
   },
   ways: {
     title: "{aios} 支持的 AI 设备与 AI 服务",

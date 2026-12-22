@@ -28,6 +28,7 @@ Checked against the live page on 21 Dec 2026. Everything not listed matches the 
   - ZH: 联系, 菜单
 - "Personal Data Management Architecture" as a button label, with 개인 데이터 관리 아키텍처 and 个人数据管理架构.
 - "Company server" (diagram label).
+- Hero video button: "Watch video" (English in all three languages). Its screen-reader title: "Newnal aios keynote film" / Newnal aios 키노트 영상 / Newnal aios 发布会影片.
 - Office block: "Office" / 오피스 / 办公室; "Open in Naver Map" / 네이버 지도에서 보기 / 在 Naver 地图中查看; "Documents".
 - The Chinese address: 首尔特别市瑞草区瑞草大路42街66.
 
