@@ -1,151 +1,374 @@
-:root {
-  --bg: #f7f7f8;
-  --surface: #ffffff;
-  --line: #e4e4e7;
-  --ink: #131316;
-  --ink-soft: #55555c;
-  --ink-faint: #8e8e96;
-  --stage: #131316;
-  --stage-2: #1e1e23;
-  --on-stage: #f2f2f4;
-  --on-stage-soft: #a5a5ae;
-  --fg-ink: #0a0a0b;
-  --fg-text: #19191c;
-  --fg-muted: #6b6b70;
-  --fg-accent: #0a84ff;
-  --fg-accent-soft: #eaf3ff;
-  --fg-line: #b8b8bf;
-  --fg-border: #d9d9de;
-  --fg-card-border: #e5e5eb;
-  --fg-card-bg: #f9f9fa;
-  --fg-panel-bg: #f6f6f8;
-  --fg-band-bg: #f8f8f8;
-  --fg-dot: #9a9a9a;
-}
+@import "tailwindcss";
+@import "tw-animate-css";
 
-[data-theme="yali"] {
-  --bg: #f7f5fb;
-  --line: #e5dff0;
-  --ink: #16101f;
-  --ink-soft: #554d63;
-  --ink-faint: #8b8399;
-  --stage: #160e24;
-  --stage-2: #221338;
-  --on-stage: #f3effb;
-  --on-stage-soft: #a99bc4;
-  --violet: #6c4bd8;
-  --violet-deep: #4b2fa6;
-  --lavender: #c9b6ff;
-}
+@custom-variant dark (&:is(.dark *));
 
-[data-theme="ufo"] {
-  --bg: #f5f9ff;
-  --line: #dbe8f7;
-  --ink: #12233c;
-  --ink-soft: #5d6e85;
-  --soft-bg: #edf5ff;
-  --stage: #edf6ff;
-  --stage-surface: #ffffff;
-  --stage-border: #d6e6f8;
-  --on-stage: #12233c;
-  --on-stage-soft: #5d6e85;
-  --on-stage-faint: #72839a;
-  --ufo-deep: #1769c2;
-  --ufo-accent: #4f9dff;
-  --ufo-mint: #c5e2ff;
-  --ufo-alt-accent: #0f80e8;
-}
-[data-theme="ufo"] :focus-visible { outline-color: var(--ufo-deep); }
+/* ------------------------------------------------------------------ */
+/* Newnal "dots" system                                                */
+/* Light only. Ink on paper, one signal blue, newnal.com's #0A84FF    */
+/* rings. The page tone is set by ToneController as sections pass.     */
+/* ------------------------------------------------------------------ */
 
 :root {
-  --type-display-xl: clamp(2.75rem, 1rem + 5.2vw, 5.25rem);
-  --type-display-l: clamp(2.25rem, 1rem + 3.4vw, 3.75rem);
-  --type-display-m: clamp(1.75rem, 1rem + 1.8vw, 2.5rem);
-  --type-h3: 1.375rem;
-  --type-body-l: 1.25rem;
-  --type-body: 1.0625rem;
-  --type-caption: 0.8125rem;
-  --type-eyebrow: 0.75rem;
-  --ease-soft: cubic-bezier(.22, 1, .36, 1);
-  --dur-micro: 200ms;
-  --dur-reveal: 600ms;
-  --dur-ambient: 7s;
-  --container: 1280px;
-  --side: 48px;
+  --ink: #0d0d10;
+  --ink-2: #2b2b31;
+  --muted: #5d5d66;
+  --faint: #8b8b94;
+  --hair: rgb(13 13 16 / 0.09);
+  --signal: #0a84ff; /* newnal.com's accent: dots, marks, dark sections (5.3:1 on ink) */
+  --signal-ink: #0067d6; /* small text (4.9:1 on paper) and white text on blue (5.4:1) */
+
+  /* Page tone, interpolated by ToneController. */
+  --tone: #f5f4f0;
+  --tone-deep: #e9e7e1;
+  --tone-dot: rgb(13 13 16 / 0.16);
+
+  /* Glass and soft-relief surfaces */
+  --glass: rgb(255 255 255 / 0.56);
+  --glass-strong: rgb(255 255 255 / 0.78);
+  --glass-edge: rgb(255 255 255 / 0.85);
+  --lift: 0 1px 1px rgb(13 13 16 / 0.04), 0 8px 24px -10px rgb(13 13 16 / 0.18), 0 32px 64px -32px rgb(13 13 16 / 0.22);
+  --relief: -10px -10px 24px rgb(255 255 255 / 0.9), 12px 14px 30px rgb(40 36 30 / 0.12);
+  --press: inset 3px 3px 8px rgb(40 36 30 / 0.12), inset -3px -3px 8px rgb(255 255 255 / 0.9);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* shadcn tokens mapped onto the system */
+  --radius: 0.875rem;
+  --background: var(--tone);
+  --foreground: var(--ink);
+  --card: var(--glass-strong);
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #ffffff;
+  --secondary: rgb(13 13 16 / 0.05);
+  --secondary-foreground: var(--ink);
+  --muted-foreground: var(--muted);
+  --accent: rgb(13 13 16 / 0.05);
+  --accent-foreground: var(--ink);
+  --destructive: var(--signal);
+  --border: var(--hair);
+  --input: var(--hair);
+  --ring: var(--ink);
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
-body {
-  margin: 0;
-  color: var(--ink);
-  background: var(--bg);
-  font-family: var(--font-body), "Pretendard Variable", Pretendard, -apple-system, sans-serif;
-  font-size: var(--type-body);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  display: flex;
-  flex-direction: column;
-  min-height: 100svh;
-}
-body:has([data-theme="private"]) { background: #0a0e16; }
-button, input, textarea, select { font: inherit; }
-button, a { -webkit-tap-highlight-color: transparent; }
-a { color: inherit; text-decoration: none; }
-img, svg { display: block; max-width: 100%; }
-h1, h2, h3, p { margin-top: 0; }
-h1, h2 { font-family: var(--font-display), Georgia, serif; font-weight: 400; }
-h1 { font-size: var(--type-display-xl); line-height: 1.04; letter-spacing: -.01em; }
-h2 { font-size: var(--type-display-l); line-height: 1.08; letter-spacing: -.01em; }
-h1 em { font-style: italic; }
-h3 { font-size: var(--type-h3); line-height: 1.25; }
-::selection { background: var(--ink); color: var(--surface); }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-[data-theme="yali"] :focus-visible { outline-color: var(--violet); }
-[data-theme="private"] :focus-visible { outline-color: #7da2d4; }
+@theme inline {
+  --font-sans: var(--font-geist-sans), var(--font-pretendard-site), "Pretendard Variable", Pretendard, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-pixel: var(--font-geist-pixel-circle), var(--font-pretendard-site), "Pretendard Variable", Pretendard, "PingFang SC", "Microsoft YaHei", ui-monospace, monospace;
 
-.container { width: min(100% - (var(--side) * 2), var(--container)); margin-inline: auto; }
-.section { padding-block: clamp(96px, 12vw, 160px); }
-.eyebrow {
-  font-family: var(--font-mono), monospace;
-  font-size: var(--type-eyebrow);
-  font-weight: 500;
-  letter-spacing: .18em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-.button {
-  align-items: center;
-  border: 1.5px solid transparent;
-  border-radius: 999px;
-  cursor: pointer;
-  display: inline-flex;
-  font-size: .94rem;
-  font-weight: 600;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 24px;
-  transition: background var(--dur-micro), color var(--dur-micro), transform var(--dur-micro), border-color var(--dur-micro);
-}
-.button:hover { transform: translateY(-1px); }
-.buttonPrimary { background: var(--ink); color: #fff; }
-.buttonPrimary:hover { background: var(--stage-2); }
-[data-theme="yali"] .buttonPrimary { background: var(--violet); }
-[data-theme="yali"] .buttonPrimary:hover { background: var(--violet-deep); }
-.buttonSecondary { border-color: currentColor; background: transparent; }
-.button[aria-disabled="true"], button:disabled { cursor: not-allowed; opacity: .5; transform: none; }
-.skipLink {
-  position: fixed; z-index: 1000; top: 10px; left: 10px; padding: 10px 16px;
-  background: var(--surface); color: var(--ink); border-radius: 8px; transform: translateY(-160%);
-}
-.skipLink:focus { transform: translateY(0); }
-.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-hair: var(--hair);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-tone: var(--tone);
+  --color-tone-deep: var(--tone-deep);
 
-@media (max-width: 1199px) { :root { --side: 32px; } }
-@media (max-width: 767px) { :root { --side: 20px; } .section { padding-block: 96px; } }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 14px);
+
+  --ease-out: var(--ease-out);
 }
 
-body > main { flex: 1 0 auto; }
+@layer base {
+  /* every anchor lands below the floating header */
+  [id] { scroll-margin-top: 6rem; }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    background: var(--tone);
+    transition: background-color 900ms var(--ease-io);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply font-sans text-ink antialiased;
+    background: transparent;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--signal-ink);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* Korean: break only between words (keep-all), never justify. break-word
+     splits a word only if it cannot fit at all; unlike "anywhere" it does not
+     shrink min-content, so tight flex and grid columns never cut a word. */
+  :lang(ko) {
+    font-family: var(--font-sans);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    line-break: strict;
+  }
+  /* Chinese: break between characters, but never start a line with closing
+     punctuation or end one with an opening bracket (strict kinsoku). */
+  /* Chinese skips Pretendard: it carries some Korean-form hanja (中) but no
+     simplified characters (国, 数), so a line would mix two typefaces glyph by
+     glyph. Latin stays Geist; Han uses the platform's Simplified Chinese face. */
+  :lang(zh) {
+    font-family: var(--font-geist-sans), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", "Noto Sans CJK SC", system-ui, sans-serif;
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-break: strict;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  h4, p, li {
+    text-wrap: pretty;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; transition: none; }
+    *, *::before, *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Type scale. Latin uses tight tracking; CJK pages relax it. */
+  .t-display {
+    font-weight: 820;
+    font-size: clamp(3rem, 6.4vw, 7.25rem);
+    line-height: 0.94;
+    letter-spacing: -0.052em;
+  }
+  .t-h2 {
+    font-weight: 780;
+    font-size: clamp(2.5rem, 4.6vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+  .t-h3 {
+    font-weight: 700;
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  .t-lead {
+    font-weight: 500;
+    font-size: clamp(1.25rem, 1.55vw, 1.625rem);
+    line-height: 1.32;
+    letter-spacing: -0.018em;
+  }
+  .t-body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    letter-spacing: -0.006em;
+    color: var(--ink-2);
+  }
+  .t-small {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .t-pixel {
+    font-family: var(--font-pixel);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  :lang(ko) .t-display, :lang(zh) .t-display { letter-spacing: -0.035em; line-height: 1.08; font-weight: 800; }
+  :lang(ko) .t-h2, :lang(zh) .t-h2 { letter-spacing: -0.03em; line-height: 1.12; }
+  :lang(ko) .t-h3, :lang(zh) .t-h3 { letter-spacing: -0.02em; line-height: 1.25; }
+  :lang(ko) .t-lead, :lang(zh) .t-lead { letter-spacing: -0.01em; line-height: 1.5; }
+  :lang(ko) .t-body, :lang(zh) .t-body { letter-spacing: 0; line-height: 1.75; }
+
+  /* The aios wordmark: always lowercase, set in the dot face. */
+  .aios {
+    font-family: var(--font-pixel);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    font-size: 1.08em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* Glass: frosted, edge-lit, used only over moving content. */
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
+    border: 1px solid var(--glass-edge);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(13 13 16 / 0.04), var(--lift);
+  }
+  .glass-strong {
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid var(--glass-edge);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), var(--lift);
+  }
+  /* Liquid glass: for small floating controls over moving content. Clear,
+     saturated and brightened backdrop, a bright rim that catches light top
+     and bottom, an inner glow like light bending at the edge, and a
+     specular sheen across the top-left. */
+  .liquid-glass {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.46), rgb(255 255 255 / 0.18));
+    -webkit-backdrop-filter: blur(14px) saturate(210%) brightness(1.06);
+    backdrop-filter: blur(14px) saturate(210%) brightness(1.06);
+    border: 1px solid rgb(255 255 255 / 0.6);
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.95),
+      inset 0 -1px 1px rgb(255 255 255 / 0.4),
+      inset 0 -12px 20px -14px rgb(255 255 255 / 0.7),
+      0 12px 32px -14px rgb(70 35 25 / 0.38),
+      0 2px 6px -2px rgb(70 35 25 / 0.12);
+  }
+  .liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(115deg, rgb(255 255 255 / 0.6) 0%, rgb(255 255 255 / 0.1) 36%, transparent 55%, rgb(255 255 255 / 0.2) 100%);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .liquid-glass { background: rgb(250 248 244 / 0.94); }
+  }
+  /* Soft relief: raised from the page tone, for touchable surfaces. */
+  .relief {
+    background: linear-gradient(145deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.12)), var(--tone);
+    box-shadow: var(--relief);
+    border: 1px solid rgb(255 255 255 / 0.7);
+  }
+  .relief-press {
+    box-shadow: var(--press);
+  }
+
+  /* Dot texture for surfaces. */
+  .dot-bg {
+    background-image: radial-gradient(circle at center, var(--tone-dot) 1.1px, transparent 1.4px);
+    background-size: 18px 18px;
+  }
+
+  /* a 44px touch area around a small text link, without moving the layout */
+  .hit {
+    position: relative;
+  }
+  .hit::after {
+    content: "";
+    position: absolute;
+    inset: 50% -6px auto;
+    height: max(100%, 44px);
+    translate: 0 -50%;
+  }
+
+  .shell {
+    --shell-pad: clamp(20px, 4vw, 64px);
+    width: min(100% - 2 * var(--shell-pad), 1440px);
+    margin-inline: auto;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Heavy Latin display, calmer CJK display (Hangul and Hanzi clot above 700). */
+:lang(ko) .hero-title, :lang(zh) .hero-title,
+:lang(ko) .t-display, :lang(zh) .t-display,
+:lang(ko) .t-h2, :lang(zh) .t-h2 {
+  font-weight: 700;
+}
+:lang(ko) .hero-title, :lang(zh) .hero-title {
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  font-size: clamp(2.6rem, 5vw, 5.2rem);
+}
+/* phones: each half of the Korean and Chinese headlines fits on one line */
+@media (max-width: 639px) { :lang(ko) .hero-title, :lang(zh) .hero-title { font-size: clamp(1.65rem, 8.5vw, 2.2rem); } }
+
+@keyframes gather { 0%, 100% { transform: scale(1); opacity: .9 } 50% { transform: scale(.55); opacity: .5 } }
+@keyframes ripple { 0% { transform: scale(.6); opacity: .9 } 100% { transform: scale(1.5); opacity: 0 } }
+@keyframes blink { 0%, 100% { background: rgb(13 13 16 / 0.2) } 50% { background: var(--signal) } }
+@keyframes chain { 0%, 100% { transform: scale(1); background: rgb(13 13 16 / 0.7) } 40% { transform: scale(1.5); background: var(--signal) } }
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+/* hero headline: words rise and unblur from first paint, no JavaScript needed */
+@keyframes word-rise { from { transform: translateY(105%); opacity: 0; filter: blur(8px) } to { transform: none; opacity: 1; filter: none } }
+/* a dotted link with one dot travelling along it (node-map); vertical on
+   phones, horizontal from lg up */
+@keyframes flow-y { 0% { transform: translateY(0); opacity: 0 } 15%, 80% { opacity: 1 } 100% { transform: translateY(48px); opacity: 0 } }
+@keyframes flow-x { 0% { left: 0; opacity: 0 } 15%, 80% { opacity: 1 } 100% { left: calc(100% - 8px); opacity: 0 } }
+.flow { background: radial-gradient(circle at center, rgb(13 13 16 / 0.3) 1.6px, transparent 2px) center / 8px 8px; }
+.flow > span { position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 99px; background: var(--signal); animation: flow-y 1.8s var(--ease-io) infinite; }
+@media (min-width: 1024px) { .flow > span { animation-name: flow-x; } }
+@media (prefers-reduced-motion: reduce) { .flow > span { animation: none; } }
+
+/* the break-in button jolts the database rows once */
+@keyframes breach { 0%, 100% { transform: none } 20% { transform: translate(-6px, 2px) } 45% { transform: translate(5px, -2px) } 70% { transform: translate(-3px, 1px) } }
+.breach { animation: breach 0.36s linear; }
+
+.reveal-word {
+  animation: word-rise var(--t, 700ms) cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+}
+@media (prefers-reduced-motion: reduce) { .reveal-word { animation: none; } }
+
+/* Hero partner logos: an endless loop. The list is rendered four times, and
+   the right padding equals the gap, so the copies are equal and moving by
+   -25% lands exactly where it started. Touch pauses it; reduced motion stops it. */
+@keyframes marquee {
+  to { transform: translateX(-25%); }
+}
+@utility marquee {
+  animation: marquee 30s linear infinite;
+  &:active { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+/* Force-mounted accordion panels (the patents) stay in the HTML for
+   crawlers; closed ones must not show. */
+[data-slot="accordion-content"][data-state="closed"] {
+  display: none;
+}
+
+/* hero subheading caret (type-lede.tsx): blinks while the line types out */
+@keyframes caret-blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+.type-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin: 0 -3px 0 1px;
+  vertical-align: -0.12em;
+  background: var(--color-signal);
+  animation: caret-blink 1s steps(1) infinite;
+}

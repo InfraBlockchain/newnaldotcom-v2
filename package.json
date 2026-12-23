@@ -6,19 +6,41 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check": "npm run lint && node scripts/subset-pretendard.mjs --check && npm run typecheck && npm run build",
+    "fonts": "node scripts/subset-pretendard.mjs",
+    "og": "node scripts/og-image.mjs"
   },
   "dependencies": {
-    "@heroicons/react": "^2.2.0",
-    "@types/node": "^26.1.0",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "eslint": "^9.39.4",
-    "eslint-config-next": "^16.2.10",
-    "next": "^16.2.10",
+    "@paper-design/shaders-react": "^0.0.84",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "embla-carousel-react": "^8.6.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "geist": "^1.10.0",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
     "pretendard": "^1.3.9",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
+    "radix-ui": "^1.9.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tw-animate-css": "^1.5.0",
     "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "postcss": "^8.5.35",
+    "subset-font": "^2.10.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "engines": {
+    "node": ">=22.12"
   }
 }
