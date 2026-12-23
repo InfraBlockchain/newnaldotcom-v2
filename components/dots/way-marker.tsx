@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 // follows the reader through all three (left edge on desktop, a strip under
 // the header on phones), so three different layouts read as one group.
 
-export const WAY_IDS = ["devices", "existing", "services"] as const;
+export const WAY_IDS = ["services", "existing", "devices"] as const;
 
 export function WayDots({ index, className }: { index: number; className?: string }) {
   return (

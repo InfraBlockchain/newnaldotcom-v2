@@ -20,6 +20,7 @@ export function Proof({ locale }: { locale: Locale }) {
           </div>
           <p className="mt-6 text-[1.375rem] font-bold leading-tight tracking-[-0.025em] text-ink">{t.coovTitle}</p>
           <p className="t-body mt-4">{t.coovBody}</p>
+          <p className="t-body mt-4 border-l-2 border-signal pl-4 font-medium text-ink">{t.coovNode}</p>
         </FadeUp>
       </div>
 

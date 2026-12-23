@@ -2,13 +2,14 @@
 
 import dynamic from "next/dynamic";
 import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { InView } from "./in-view";
 import { FadeUp, RevealWords } from "./reveal";
 import { Rich } from "./rich";
 import { cn } from "@/lib/utils";
+import { useReduce } from "@/lib/use-reduce";
 import { landing, type Locale } from "@/content/landing";
 
 // The WebGL dot shader is loaded only when the orb nears the viewport.
@@ -56,7 +57,7 @@ function Glyph({ kind }: { kind: number }) {
 export function OS({ locale }: { locale: Locale }) {
   const t = landing[locale].os;
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const rotate = useTransform(scrollYProgress, [0, 1], [-14, 10]);
   const lift = useTransform(scrollYProgress, [0, 1], [60, -60]);

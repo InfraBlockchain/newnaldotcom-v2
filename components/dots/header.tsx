@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { LocaleLink } from "./locale-link";
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useScroll, useSpring } from "motion/react";
 import { ArrowUpRight, Check, Globe, Menu } from "lucide-react";
 import {
   NavigationMenu,
@@ -18,11 +18,15 @@ import { Button } from "@/components/ui/button";
 import { NewnalLogo } from "./logo";
 import { Rich, plain } from "./rich";
 import { cn } from "@/lib/utils";
+import { useReduce } from "@/lib/use-reduce";
 import { htmlLang, landing, localeLabel, localePath, locales, type Locale } from "@/content/landing";
 
-const DARK_SECTIONS = new Set(["data", "contact"]);
+const DARK_SECTIONS = new Set(["data", "attacks", "contact"]);
 
-export function Header({ locale }: { locale: Locale }) {
+// page: the path below the language root ("" for the landing page). Section
+// links point back to the landing page from any other page.
+export function Header({ locale, page = "" }: { locale: Locale; page?: string }) {
+  const home = page ? localePath[locale] : "";
   const t = landing[locale];
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("top");
@@ -41,23 +45,23 @@ export function Header({ locale }: { locale: Locale }) {
 
   const dark = DARK_SECTIONS.has(active);
   const links = [
-    { id: "aios", label: t.nav.aios },
     { id: "data", label: t.nav.data },
+    { id: "aios", label: t.nav.aios },
     { id: "proof", label: t.nav.proof },
     { id: "roles", label: t.nav.partners },
   ];
   const ways = [
-    { id: "devices", title: t.ways.devices.title, body: t.ways.devices.lede },
-    { id: "existing", title: t.ways.existing.title, body: t.ways.existing.lede },
     { id: "services", title: t.ways.services.title, body: t.ways.services.lede },
+    { id: "existing", title: t.ways.existing.title, body: t.ways.existing.lede },
+    { id: "devices", title: t.ways.devices.title, body: t.ways.devices.lede },
   ];
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center pt-4">
       <div
         data-dark={dark || undefined}
         className={cn(
-          "pointer-events-auto relative flex w-full max-w-[1312px] items-center justify-between gap-6 rounded-full pl-6 pr-2 transition-all duration-500 ease-(--ease-out)",
+          "shell pointer-events-auto relative flex items-center justify-between gap-6 rounded-full pl-6 pr-2 transition-all duration-500 ease-(--ease-out)",
           scrolled ? "glass-strong h-14" : "h-16 border border-transparent bg-transparent",
           dark && scrolled && "!bg-[rgb(20_20_24/0.62)] !border-white/12 !shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_20px_40px_-20px_rgb(0_0_0/0.6)]",
           dark ? "text-white" : "text-ink",
@@ -84,7 +88,7 @@ export function Header({ locale }: { locale: Locale }) {
                   {ways.map((w) => (
                     <li key={w.id}>
                       <NavigationMenuLink asChild>
-                        <a href={`#${w.id}`} className="group/way flex-col !items-start gap-1 rounded-2xl !p-4 hover:!bg-ink/5">
+                        <a href={`${home}#${w.id}`} className="group/way flex-col !items-start gap-1 rounded-2xl !p-4 hover:!bg-ink/5">
                           <span className="flex w-full items-center justify-between text-[1.0625rem] font-bold tracking-[-0.02em] text-ink">
                             {w.title}
                             <span className="size-2 rounded-full bg-ink/15 transition-colors group-hover/way:bg-signal" />
@@ -101,7 +105,7 @@ export function Header({ locale }: { locale: Locale }) {
               <NavigationMenuItem key={l.id}>
                 <NavigationMenuLink asChild>
                   <a
-                    href={`#${l.id}`}
+                    href={`${home}#${l.id}`}
                     className={cn(
                       "relative h-10 rounded-full px-4 !py-0 text-[0.9375rem] font-semibold tracking-[-0.01em] hover:!bg-current/8",
                       l.id === "aios" && "aios-link",
@@ -140,7 +144,7 @@ export function Header({ locale }: { locale: Locale }) {
                     {locales.map((l) => (
                       <li key={l}>
                         <NavigationMenuLink asChild>
-                          <LocaleLink href={localePath[l]} hrefLang={l} className="justify-between rounded-xl !px-3 !py-2.5 text-[0.9375rem] font-medium text-ink hover:!bg-ink/5">
+                          <LocaleLink href={`${localePath[l]}${page}`} hrefLang={l} className="justify-between rounded-xl !px-3 !py-2.5 text-[0.9375rem] font-medium text-ink hover:!bg-ink/5">
                             <span lang={htmlLang[l]}>{localeLabel[l]}</span>
                             {l === locale && <Check className="size-4 text-signal" />}
                           </LocaleLink>
@@ -170,8 +174,8 @@ export function Header({ locale }: { locale: Locale }) {
               <SheetTitle className="sr-only">{t.nav.menu}</SheetTitle>
               <NewnalLogo className="h-5 w-auto" />
               <nav className="mt-12 flex flex-col gap-1">
-                {[{ id: "devices", label: t.nav.ways }, ...links].map((l) => (
-                  <a key={l.id} href={`#${l.id}`} className="py-2.5 text-[1.375rem] font-semibold tracking-[-0.025em] text-ink">
+                {[links[0], { id: "ways", label: t.nav.ways }, ...links.slice(1)].map((l) => (
+                  <a key={l.id} href={`${home}#${l.id}`} className="py-2.5 text-[1.375rem] font-semibold tracking-[-0.025em] text-ink">
                     {l.id === "aios" ? <span className="aios">aios</span> : plain(l.label)}
                   </a>
                 ))}
@@ -179,7 +183,7 @@ export function Header({ locale }: { locale: Locale }) {
               {/* the footer's three-way switch, on the light panel */}
               <div className="mt-10 grid grid-cols-3 gap-1 rounded-full bg-ink/5 p-1 ring-1 ring-ink/8">
                 {locales.map((l) => (
-                  <LocaleLink key={l} href={localePath[l]} hrefLang={l} aria-current={l === locale ? "true" : undefined} className={cn("flex min-h-11 items-center justify-center whitespace-nowrap rounded-full px-2 text-sm font-semibold", l === locale ? "bg-ink text-white" : "text-ink/70")}>
+                  <LocaleLink key={l} href={`${localePath[l]}${page}`} hrefLang={l} aria-current={l === locale ? "true" : undefined} className={cn("flex min-h-11 items-center justify-center whitespace-nowrap rounded-full px-2 text-sm font-semibold", l === locale ? "bg-ink text-white" : "text-ink/70")}>
                     <span lang={htmlLang[l]}>{localeLabel[l]}</span>
                   </LocaleLink>
                 ))}
@@ -197,7 +201,7 @@ export function Header({ locale }: { locale: Locale }) {
    the pill has its glass. Reduced motion follows the scroll without the spring. */
 function ScrollProgress({ shown }: { shown: boolean }) {
   const { scrollYProgress } = useScroll();
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const smooth = useSpring(scrollYProgress, { stiffness: 220, damping: 34, mass: 0.3 });
   return (
     <span aria-hidden className={cn("pointer-events-none absolute inset-x-7 bottom-[3px] h-[2px] transition-opacity duration-500", shown ? "opacity-100" : "opacity-0")}>

@@ -314,6 +314,8 @@
   line-height: 1.12;
   font-size: clamp(2.6rem, 5vw, 5.2rem);
 }
+/* phones: each half of the Korean and Chinese headlines fits on one line */
+@media (max-width: 639px) { :lang(ko) .hero-title, :lang(zh) .hero-title { font-size: clamp(1.55rem, 8.1vw, 2.1rem); } }
 
 @keyframes gather { 0%, 100% { transform: scale(1); opacity: .9 } 50% { transform: scale(.55); opacity: .5 } }
 @keyframes ripple { 0% { transform: scale(.6); opacity: .9 } 100% { transform: scale(1.5); opacity: 0 } }
@@ -323,6 +325,19 @@
 
 /* hero headline: words rise and unblur from first paint, no JavaScript needed */
 @keyframes word-rise { from { transform: translateY(105%); opacity: 0; filter: blur(8px) } to { transform: none; opacity: 1; filter: none } }
+/* a dotted link with one dot travelling along it (node-map); vertical on
+   phones, horizontal from lg up */
+@keyframes flow-y { 0% { transform: translateY(0); opacity: 0 } 15%, 80% { opacity: 1 } 100% { transform: translateY(48px); opacity: 0 } }
+@keyframes flow-x { 0% { left: 0; opacity: 0 } 15%, 80% { opacity: 1 } 100% { left: calc(100% - 8px); opacity: 0 } }
+.flow { background: radial-gradient(circle at center, rgb(13 13 16 / 0.3) 1.6px, transparent 2px) center / 8px 8px; }
+.flow > span { position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 99px; background: var(--signal); animation: flow-y 1.8s var(--ease-io) infinite; }
+@media (min-width: 1024px) { .flow > span { animation-name: flow-x; } }
+@media (prefers-reduced-motion: reduce) { .flow > span { animation: none; } }
+
+/* the break-in button jolts the database rows once */
+@keyframes breach { 0%, 100% { transform: none } 20% { transform: translate(-6px, 2px) } 45% { transform: translate(5px, -2px) } 70% { transform: translate(-3px, 1px) } }
+.breach { animation: breach 0.36s linear; }
+
 .reveal-word {
   animation: word-rise var(--t, 700ms) cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
 }

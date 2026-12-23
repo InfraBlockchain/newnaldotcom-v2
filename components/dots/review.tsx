@@ -9,12 +9,20 @@ import { cn } from "@/lib/utils";
 // build, add ?review to the URL. Press R to toggle labels, Shift+R to hide all.
 const MAP: [string, string, [string, string][]][] = [
   ["top", "Hero", [["top-proof", "Proof bar"]]],
-  ["ways", "Build", [["devices", "New AI devices"], ["existing", "Existing devices"], ["services", "Existing services"]]],
+  ["why", "Why now", [["why-figures", "Figures"]]],
+  ["data", "Data Node", [["data-swap", "Placeholder"], ["data-did", "DID and key"], ["data-answers", "Answers"], ["data-value", "Statement"]]],
+  ["ways", "Build", [["services", "Existing services"], ["existing", "Existing devices"], ["devices", "New AI devices"]]],
   ["aios", "aios", [["aios-components", "Components"]]],
-  ["data", "Data", [["data-value", "Statement"]]],
   ["proof", "Proof", [["proof-stats", "Stats"], ["proof-partners", "Partners"], ["proof-patents", "Patents"]]],
   ["conference", "Conference", [["conference-sessions", "Sessions"]]],
   ["roles", "Partners", [["roles-panel", "Roles"], ["roles-note", "Note"]]],
+  // the node page (/personal-data-node/)
+  ["map", "How it connects", []],
+  ["steps", "Five steps", []],
+  ["keys", "DID and keys", []],
+  ["attacks", "Attacks", [["attacks-remain", "What remains"]]],
+  ["adopt", "Adoption", []],
+  ["faq", "Questions", []],
   ["contact", "Contact", [["contact-links", "Links"], ["footer", "Footer"]]],
 ];
 
@@ -27,6 +35,8 @@ export function Review() {
   const [boxes, setBoxes] = useState<Box[]>([]);
   const [copied, setCopied] = useState("");
   const ids = useMemo(() => MAP.flatMap(([id, , kids]) => [id, ...kids.map(([k]) => k)]), []);
+  // only the sections of the page being reviewed
+  const [present, setPresent] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     const dev = process.env.NODE_ENV === "development";
@@ -74,10 +84,11 @@ export function Review() {
       }
     };
     const schedule = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    const found = requestAnimationFrame(() => setPresent(new Set(ids.filter((id) => document.getElementById(id)))));
     schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
+    return () => { cancelAnimationFrame(raf); cancelAnimationFrame(found); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
   }, [on, ids]);
 
   if (!on) return null;
@@ -125,7 +136,7 @@ export function Review() {
         className="group/rail fixed right-3 top-1/2 z-[61] hidden -translate-y-1/2 rounded-2xl bg-white/85 p-2 text-ink shadow-[0_20px_50px_-20px_rgb(13_13_16/0.45)] ring-1 ring-black/8 backdrop-blur-xl lg:block"
       >
         <ol className="grid gap-0.5">
-          {MAP.map(([id, label, kids]) => (
+          {MAP.filter(([id]) => present.has(id)).map(([id, label, kids]) => (
             <li key={id}>
               <RailLink id={id} label={label} level={0} active={active === id} within={parentOf(active) === id} onCopy={copy} />
               <ol className="grid">

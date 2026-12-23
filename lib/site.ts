@@ -13,4 +13,4 @@ export const hreflangs = {
 // When the page copy last changed in substance. sitemap.xml reports this as
 // <lastmod>; Google trusts lastmod only while it stays accurate, so bump it
 // with real copy changes, never on every build.
-export const CONTENT_UPDATED = "2026-12-21";
+export const CONTENT_UPDATED = "2026-12-24";

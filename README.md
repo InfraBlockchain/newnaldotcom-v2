@@ -1,6 +1,6 @@
 # newnal.com
 
-The website of Newnal Inc., the AI device foundry behind the AI operating system **aios**. One landing page in three languages explains what aios is, the three ways a company can build with it, the Personal Data Node, proof at national scale, the 2026 Stanford conference and how to start a partnership.
+The website of Newnal Inc., the AI device foundry behind the AI operating system **aios**. A landing page in three languages explains the Personal Data Node, the three ways a company can build with aios, proof at national scale, the 2026 Stanford conference and how to start a partnership. A second page, `personal-data-node/`, explains the node for the security, legal and IT people who approve it.
 
 | Language | URL | Source |
 |---|---|---|
@@ -8,7 +8,7 @@ The website of Newnal Inc., the AI device foundry behind the AI operating system
 | Korean | `/ko/` | `app/(intl)/[locale]/page.tsx` |
 | Simplified Chinese | `/zh/` | `app/(intl)/[locale]/page.tsx` |
 
-All three render the same components from one copy file, `content/landing.ts`.
+All three render the same components from one copy file, `content/landing.ts`. The node page sits under each (`/personal-data-node/`, `/ko/personal-data-node/`, `/zh/personal-data-node/`), with its copy in `content/node.ts`.
 
 > **Production status.** newnal.com is still served from a separate static page (Route 53 → CloudFront → S3), not from this repository. This repo deploys Vercel previews only. Moving production here is a separate, approved step: see [docs/deploy.md](docs/deploy.md).
 
@@ -61,6 +61,7 @@ app/robots.ts        robots.txt (mirrors the live rules)
 components/dots/     landing page sections and effects
 components/ui/       shadcn/ui primitives (radix-nova)
 content/landing.ts   all landing copy, three languages
+content/node.ts      Personal Data Node page copy, three languages
 lib/site.ts          public origin, hreflang map, CONTENT_UPDATED
 lib/fonts.ts         Geist, Geist Pixel Circle, Pretendard subset
 lib/structured-data.ts JSON-LD built from the copy

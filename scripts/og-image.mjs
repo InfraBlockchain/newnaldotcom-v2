@@ -81,7 +81,7 @@ function field() {
 
 const type = {
   en: { size: 60, lead: 1.0, track: "-0.048em", weight: 820, width: 700 },
-  ko: { size: 54, lead: 1.16, track: "-0.035em", weight: 800, width: 640 },
+  ko: { size: 54, lead: 1.16, track: "-0.035em", weight: 800, width: 700 },
   zh: { size: 56, lead: 1.18, track: "-0.01em", weight: 700, width: 620 },
 };
 const lang = { en: "en", ko: "ko", zh: "zh-Hans" };
@@ -114,7 +114,7 @@ function page(locale) {
   ${field()}
   <svg class="logo" viewBox="0 0 463 117">${logo}</svg>
   <p class="tag">${tagline}</p>
-  <h1>${t.hero.title}</h1>
+  <h1>${locale === "en" ? t.hero.title : t.hero.title.replace(/([,，]) ?/g, "$1<br>")}</h1>
   <div class="foot"><span class="aios">aios<i></i></span><span class="url">newnal.com</span></div>
   </body></html>`;
 }

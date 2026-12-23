@@ -1,12 +1,16 @@
 "use client";
 
-import { ArrowUpRight, FileText } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
+import { Answers } from "./answers";
+import { DidKey } from "./did-key";
 import { NodeScrub } from "./node-scrub";
 import { FadeUp, RevealWords } from "./reveal";
 import { Rich } from "./rich";
+import { Swap } from "./swap";
 import { landing, type Locale } from "@/content/landing";
+import { nodePath } from "@/content/node";
 
 export function Data({ locale }: { locale: Locale }) {
   const t = landing[locale].data;
@@ -40,7 +44,33 @@ export function Data({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div id="data-value" className="shell border-t border-white/10 pb-[clamp(120px,12vw,180px)] pt-[clamp(80px,8vw,120px)]">
+      {/* the placeholder: what the database holds, and what a break-in gets */}
+      <div id="data-swap" className="shell scroll-mt-24 border-t border-white/10 pb-[clamp(96px,10vw,160px)] pt-[clamp(80px,8vw,120px)]">
+        <div className="mb-[clamp(36px,4vw,60px)] grid grid-cols-12 items-end gap-x-6 gap-y-5">
+          <RevealWords text={t.swap.title} commaBreak={locale !== "en"} className="t-h2 col-span-12 text-[clamp(2rem,3.4vw,3.5rem)] text-white lg:col-span-7" />
+          <FadeUp className="col-span-12 lg:col-span-4 lg:col-start-9" delay={0.1}><p className="text-[1.0625rem] leading-[1.6] text-white/72">{t.swap.body}</p></FadeUp>
+        </div>
+        <Swap t={t.swap} />
+      </div>
+
+      {/* the DID and the key, side by side: the page's one explanation of both */}
+      <div id="data-did" className="shell scroll-mt-24 border-t border-white/10 pt-[clamp(80px,8vw,120px)]">
+        <div className="mb-[clamp(36px,4vw,60px)] grid grid-cols-12 items-end gap-x-6 gap-y-5">
+          <RevealWords text={t.did.title} className="t-h2 col-span-12 text-[clamp(2rem,3.4vw,3.5rem)] text-white lg:col-span-7" />
+          <FadeUp className="col-span-12 lg:col-span-4 lg:col-start-9" delay={0.1}><p className="text-[1.0625rem] leading-[1.6] text-white/72">{t.did.body}</p></FadeUp>
+        </div>
+        <DidKey t={t.did} />
+      </div>
+
+      <div id="data-answers" className="shell scroll-mt-24 pt-[clamp(96px,10vw,160px)]">
+        <div className="mb-[clamp(36px,4vw,60px)] grid grid-cols-12 items-end gap-x-6 gap-y-5">
+          <RevealWords text={t.answers.title} className="t-h2 col-span-12 text-[clamp(2rem,3.4vw,3.5rem)] text-white lg:col-span-7" />
+          <FadeUp className="col-span-12 lg:col-span-4 lg:col-start-9" delay={0.1}><p className="text-[1.0625rem] leading-[1.6] text-white/72">{t.answers.body}</p></FadeUp>
+        </div>
+        <Answers t={t.answers} />
+      </div>
+
+      <div id="data-value" className="shell mt-[clamp(80px,8vw,120px)] border-t border-white/10 pb-[clamp(120px,12vw,180px)] pt-[clamp(80px,8vw,120px)]">
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 lg:col-span-9">
             <RevealWords text={t.statement} className="t-h2 text-[clamp(2.25rem,4vw,4.25rem)] text-white" />
@@ -48,15 +78,15 @@ export function Data({ locale }: { locale: Locale }) {
         </div>
         <FadeUp className="mt-14 flex flex-wrap gap-3 max-sm:mt-10 max-sm:flex-col">
           <Button asChild size="xl" variant="paper" className="max-sm:w-full max-sm:justify-center max-sm:text-center">
-            <a href={docs.tech} target="_blank" rel="noopener">
-              {t.doc}
-              <ArrowUpRight />
+            <a href={nodePath[locale]}>
+              {t.page}
+              <ArrowRight />
             </a>
           </Button>
           <Button asChild size="xl" variant="ghost" className="text-white ring-1 ring-white/20 hover:bg-white/10 hover:text-white max-sm:w-full max-sm:justify-center max-sm:text-center">
-            <a href={docs.arch} target="_blank" rel="noopener">
+            <a href={docs.tech} target="_blank" rel="noopener">
               <FileText />
-              {t.arch}
+              {t.docShort}
             </a>
           </Button>
         </FadeUp>

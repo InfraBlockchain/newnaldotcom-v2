@@ -30,7 +30,7 @@ Sections declare a tone; the page background eases between them (900 ms) as each
 - Color: ink #0D0D10 on light tones, paper on dark. One accent, signal blue #0A84FF (newnal.com's), for dots, active states and focus moments only; signal-ink #0067D6 for small blue text and for surfaces that carry white text (5.4:1; white on #0A84FF is 3.65:1). Red belongs to Stanford: Cardinal #8C1515 in the conference band only.
 
 ## Shaders and canvas
-- Hero: canvas dot field (wave, pointer lens, blue nodes, dotted "permitted call" line, tilts back on scroll).
+- Hero: one person's data on a dot matrix (`components/dots/vault-field.tsx`), scrambled and locked. A request comes in from the right; an authorised one opens a single lock and only that row decrypts, in signal blue, then locks again. An unauthorised one changes nothing. The age request gets "19+", never the birth date. It draws no words, so it needs no translation; hover or tap sends a row a request. Four rows on desktop, one to three on phones, as space allows. The headline's words for "sensitive data" turn into the same value while its lock is open (`components/dots/hero-title.tsx`).
 - aios: Paper DotOrbit inside a circular ring behind the pixel wordmark.
 - Data: canvas scrub from "company server" (all dots in one block, one breach lights all of them) to "Personal Data Nodes" (dots in their own cells, a breach lights one).
 - Footer: the Newnal wordmark resampled into dots that react to the pointer.

@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { Fragment, type CSSProperties, type ElementType, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { useReduce } from "@/lib/use-reduce";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -70,6 +71,7 @@ export function RevealWords({
   stagger = 0.045,
   duration = 0.9,
   immediate = false,
+  commaBreak = false,
 }: {
   text: string;
   as?: ElementType;
@@ -78,8 +80,10 @@ export function RevealWords({
   stagger?: number;
   duration?: number;
   immediate?: boolean;
+  /** start a new line after each comma (two-part Korean and Chinese headlines) */
+  commaBreak?: boolean;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const units = tokenize(text);
   return (
     // One copy of the words, so crawlers and copy-paste read the heading once.
@@ -91,7 +95,8 @@ export function RevealWords({
           const word = u.parts.map((p, k) => (
             <span key={k} className={cn(p.aios && "aios", p.strong && "text-ink")}>{p.text}</span>
           ));
-          const gap = u.before === "space" ? " " : null;
+          const prev = units[n - 1]?.parts.at(-1)?.text ?? "";
+          const gap = commaBreak && /[,，]$/.test(prev) ? <br /> : u.before === "space" ? " " : null;
           if (reduce) return <Fragment key={n}>{gap}<span className="inline-block">{word}</span></Fragment>;
           // the hero: plain CSS keyframes, so it does not wait for the
           // JavaScript bundle to load and hydrate
@@ -129,7 +134,7 @@ export function RevealWords({
 }
 
 export function FadeUp({ children, className, delay = 0, y = 28, as = "div" }: { children: ReactNode; className?: string; delay?: number; y?: number; as?: "div" | "li" }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const Tag = as;
   if (reduce) return <Tag className={className}>{children}</Tag>;
   const Motion = as === "li" ? motion.li : motion.div;

@@ -1,19 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FadeUp, RevealWords } from "./reveal";
 import { WayKicker, WayRail } from "./way-marker";
 import { Rich, plain } from "./rich";
 import { cn } from "@/lib/utils";
+import { useReduce } from "@/lib/use-reduce";
 import { deviceKeys, landing, mockupKeys, serviceKeys, type Locale } from "@/content/landing";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 function useDesktopMotion() {
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const [ok, setOk] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
@@ -46,7 +47,7 @@ function WaysIntro({ locale }: { locale: Locale }) {
   );
 }
 
-/* ---------- way 1: new AI devices on a pinned, canted horizontal track ---------- */
+/* ---------- way 3: new AI devices on a pinned, canted horizontal track ---------- */
 
 function DeviceCard({ k, label, index }: { k: string; label: string; index: number }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -107,7 +108,7 @@ function NewDevices({ locale }: { locale: Locale }) {
 
   const copy = (
     <div className="w-[min(380px,80vw)] shrink-0 pr-6">
-      <WayKicker index={0} />
+      <WayKicker index={2} />
       <RevealWords text={t.title} as="h3" className="t-h3 text-[clamp(2rem,2.8vw,2.75rem)]" />
       <p className="t-lead mt-5 text-ink-2"><Rich text={t.lede} /></p>
       <p className="t-small mt-8 max-w-[34ch]">{t.note}</p>
@@ -150,7 +151,7 @@ function ExistingDevices({ locale }: { locale: Locale }) {
   const t = landing[locale].ways.existing;
   const [value, setValue] = useState<string>(mockupKeys[0]);
   const [touched, setTouched] = useState(false);
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   useEffect(() => {
     if (touched || reduce) return;
     const id = setInterval(() => {
@@ -206,16 +207,16 @@ function ExistingDevices({ locale }: { locale: Locale }) {
   );
 }
 
-/* ---------- way 3: existing services as a slanted, expanding fan ---------- */
+/* ---------- way 1: existing services as a slanted, expanding fan ---------- */
 
 function Services({ locale }: { locale: Locale }) {
   const t = landing[locale].ways.services;
   const [active, setActive] = useState(0);
   return (
-    <section id="services" data-tone="#f2e1d8" data-tone-deep="#e6cdc1" data-tone-dot="rgb(70 35 25 / 0.16)" className="relative scroll-mt-20 pb-[clamp(110px,12vw,180px)]">
+    <section id="services" data-tone="#f2e1d8" data-tone-deep="#e6cdc1" data-tone-dot="rgb(70 35 25 / 0.16)" className="relative scroll-mt-20 pb-[clamp(110px,12vw,180px)] pt-[clamp(80px,9vw,140px)]">
       <div className="shell grid grid-cols-12 gap-6">
         <div className="col-span-12 lg:col-span-6">
-          <WayKicker index={2} />
+          <WayKicker index={0} />
           <RevealWords text={t.title} as="h3" className="t-h3 text-[clamp(2rem,2.8vw,2.75rem)]" />
         </div>
         <p className="t-lead col-span-12 text-ink-2 lg:col-span-6"><Rich text={t.lede} /></p>
@@ -280,13 +281,15 @@ export function Ways({ locale }: { locale: Locale }) {
     <>
       <section id="ways" data-tone="#f1ebe2" data-tone-deep="#e6ddd0" data-tone-dot="rgb(60 40 20 / 0.16)" className="relative scroll-mt-16">
         <WaysIntro locale={locale} />
+      </section>
+      <Services locale={locale} />
+      <ExistingDevices locale={locale} />
+      <section data-tone="#f1ebe2" data-tone-deep="#e6ddd0" data-tone-dot="rgb(60 40 20 / 0.16)" className="relative">
         <NewDevices locale={locale} />
       </section>
-      <ExistingDevices locale={locale} />
-      <Services locale={locale} />
       <WayRail
         label={landing[locale].nav.ways}
-        titles={[landing[locale].ways.devices.title, landing[locale].ways.existing.title, landing[locale].ways.services.title].map(plain)}
+        titles={[landing[locale].ways.services.title, landing[locale].ways.existing.title, landing[locale].ways.devices.title].map(plain)}
       />
     </>
   );

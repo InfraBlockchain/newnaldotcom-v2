@@ -7,7 +7,7 @@ import { Rich } from "./rich";
 import { cn } from "@/lib/utils";
 import { htmlLang, landing, localeLabel, localePath, locales, type Locale } from "@/content/landing";
 
-export function Contact({ locale }: { locale: Locale }) {
+export function Contact({ locale, page = "", title }: { locale: Locale; page?: string; title?: string }) {
   const t = landing[locale];
   const c = t.contact;
   return (
@@ -16,7 +16,7 @@ export function Contact({ locale }: { locale: Locale }) {
 
       <div className="shell grid grid-cols-12 gap-x-6 gap-y-16 pt-[clamp(110px,11vw,170px)]">
         <div className="col-span-12 lg:col-span-8">
-          <RevealWords text={c.title} className="t-h2 text-[clamp(2.5rem,4.6vw,5rem)] text-white" />
+          <RevealWords text={title ?? c.title} className="t-h2 text-[clamp(2.5rem,4.6vw,5rem)] text-white" />
           <FadeUp className="mt-12 flex flex-wrap items-center gap-4" delay={0.15}>
             <Button asChild size="xl" variant="signal" className="h-16 px-8 text-[1.125rem]">
               <a href={`mailto:${c.email}`}>
@@ -53,7 +53,7 @@ export function Contact({ locale }: { locale: Locale }) {
           <ul className="mt-3 grid max-w-[340px] grid-cols-3 gap-1 rounded-full bg-white/[0.04] p-1 ring-1 ring-white/10">
             {locales.map((l) => (
               <li key={l}>
-                <LocaleLink href={localePath[l]} hrefLang={l} aria-current={l === locale ? "true" : undefined} className={cn("flex min-h-11 items-center justify-center whitespace-nowrap rounded-full px-2 text-[0.875rem] font-medium transition-colors", l === locale ? "bg-white text-ink" : "text-white/60 hover:bg-white/[0.06] hover:text-white")}>
+                <LocaleLink href={`${localePath[l]}${page}`} hrefLang={l} aria-current={l === locale ? "true" : undefined} className={cn("flex min-h-11 items-center justify-center whitespace-nowrap rounded-full px-2 text-[0.875rem] font-medium transition-colors", l === locale ? "bg-white text-ink" : "text-white/60 hover:bg-white/[0.06] hover:text-white")}>
                   <span lang={htmlLang[l]}>{localeLabel[l]}</span>
                 </LocaleLink>
               </li>

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { useReduce } from "@/lib/use-reduce";
 
 // The hero subheading types itself out, as on the live newnal.com: 700 ms
 // after load, one character every 70 ms, with a blinking caret. The untyped
@@ -24,7 +24,7 @@ function segments(text: string): Seg[] {
 export function TypeLede({ text, className }: { text: string; className?: string }) {
   const segs = segments(text);
   const total = segs.reduce((a, s) => a + [...s.t].length, 0);
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const [n, setN] = useState(0);
 
   useEffect(() => {

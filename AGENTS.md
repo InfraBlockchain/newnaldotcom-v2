@@ -11,7 +11,7 @@ Rules for coding agents working in this repository. Read [README.md](README.md) 
 
 ## Copy
 
-- All landing copy is in `content/landing.ts`. Change English, Korean and Chinese together.
+- All landing copy is in `content/landing.ts`, and the Personal Data Node page's in `content/node.ts` (its technical claims come from the paper in `public/docs`). Change English, Korean and Chinese together.
 - The live newnal.com copy is approved by the Newnal team. Improve it in place; never rewrite approved lines wholesale. Add every new or changed line to "Awaiting team review" in docs/content.md.
 - Brand spelling: **Newnal** (capital N), **aios** (always lowercase, written `{aios}` in copy), **Personal Data Node** (퍼스널 데이터 노드, 个人数据节点).
 - Korean: `word-break: keep-all`, never justified text. Chinese: simplified characters, `zh-Hans`.

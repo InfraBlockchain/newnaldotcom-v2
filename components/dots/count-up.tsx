@@ -1,6 +1,7 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "motion/react";
+import { animate, useInView } from "motion/react";
+import { useReduce } from "@/lib/use-reduce";
 import { useEffect, useRef, useState } from "react";
 
 // Counts from zero to the value once it scrolls into view. Keeps decimals the
@@ -10,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 export function CountUp({ value, className }: { value: number; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const decimals = Number.isInteger(value) ? 0 : 1;
   const [shown, setShown] = useState(value);
   const [armed, setArmed] = useState(false);

@@ -3,8 +3,9 @@ import { statEms } from "@/lib/stat-ems";
 import Image from "next/image";
 import { ArrowDown, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { DotField } from "./dot-field";
-import { FadeUp, RevealWords } from "./reveal";
+import { VaultField } from "./vault-field";
+import { HeroTitle } from "./hero-title";
+import { FadeUp } from "./reveal";
 import { TypeLede } from "./type-lede";
 import { WatchVideo } from "./watch-video";
 import { landing, partnerLogos, type Locale } from "@/content/landing";
@@ -14,39 +15,30 @@ export function Hero({ locale }: { locale: Locale }) {
   const s = t.proof.stats;
   return (
     <section id="top" data-tone="#f5f4f0" data-tone-deep="#e9e7e1" data-tone-dot="rgb(13 13 16 / 0.16)" className="relative isolate min-h-[max(100svh,820px)] overflow-hidden">
-      <DotField className="absolute inset-0 -z-10 h-full w-full max-md:opacity-80" />
-      {/* soft paper wash so the headline column stays calm */}
-      <div aria-hidden className="absolute inset-y-0 left-0 -z-10 w-[62%] max-md:w-full max-md:opacity-50 bg-[linear-gradient(90deg,var(--tone)_0%,rgb(245_244_240/0.86)_55%,transparent_100%)]" />
+      <VaultField className="absolute inset-0 -z-10 h-full w-full" />
 
       <div className="shell flex min-h-[max(100svh,820px)] flex-col pt-[clamp(140px,17vh,190px)] md:pt-[clamp(190px,25vh,270px)]">
         {/* the keynote film, centred above the headline */}
         <FadeUp delay={0.2} className="mb-[clamp(28px,6vh,64px)] flex justify-center max-md:mt-auto max-md:mb-7">
           <WatchVideo label={t.hero.video} title={t.hero.videoTitle} />
         </FadeUp>
-        {/* on phones the block sits low, under open dot field */}
+        {/* on phones the block sits low, under the locked rows */}
         <div className="max-w-[1000px] md:max-w-[min(1000px,72vw)]">
-          <RevealWords
-            as="h1"
-            immediate
-            text={t.hero.title}
-            className="text-[clamp(1.95rem,3.45vw,3.75rem)] font-[560] max-sm:text-[clamp(1.4rem,6.45vw,1.8rem)] max-sm:leading-[1.08] leading-[1.02] tracking-[-0.042em] text-ink hero-title"
-            stagger={0.028}
-            duration={0.7}
-          />
-          <div className="mt-8 max-w-[700px] max-sm:mt-5">
+          <HeroTitle title={t.hero.title} swap={t.hero.swap} className="text-[clamp(1.95rem,3.45vw,3.75rem)] font-[560] max-sm:text-[clamp(1.2rem,6.2vw,1.8rem)] max-sm:leading-[1.08] leading-[1.02] tracking-[-0.042em] text-ink hero-title" />
+          <div className="mt-8 max-w-[700px] max-sm:mt-5 md:max-w-[min(700px,48vw)]">
             <TypeLede text={t.hero.lede} className="t-lead text-ink-2 md:text-[clamp(1.125rem,1.35vw,1.375rem)] max-sm:text-[1rem] max-sm:leading-[1.5]" />
           </div>
-          <FadeUp delay={0.75} className="mt-10 flex flex-wrap items-center gap-3 max-sm:mt-6 max-sm:flex-nowrap max-sm:gap-2">
+          <FadeUp delay={0.75} className="mt-10 flex flex-wrap items-center gap-3 max-sm:mt-6 max-sm:gap-2">
             <Button asChild size="xl" className="max-sm:min-h-11 max-sm:shrink-0 max-sm:gap-2 max-sm:px-4 max-sm:text-[0.875rem]">
-              <a href="#ways">
+              <a href="#data">
                 {t.hero.cta}
                 <ArrowDown className="transition-transform duration-300 group-hover/button:translate-y-0.5" />
               </a>
             </Button>
             <Button asChild size="xl" variant="glass" className="max-sm:min-h-11 max-sm:min-w-0 max-sm:shrink max-sm:gap-2 max-sm:px-3.5 max-sm:py-1.5 max-sm:text-[0.75rem] max-sm:leading-tight">
-              <a href={t.docs.arch} target="_blank" rel="noopener">
+              <a href={t.docs.tech} target="_blank" rel="noopener">
                 <FileText />
-                {t.data.arch}
+                {t.data.docShort}
               </a>
             </Button>
           </FadeUp>

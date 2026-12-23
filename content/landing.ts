@@ -2,8 +2,9 @@
 // Source: the team-approved live site (newnal.com, captured 2026-12-21).
 // Inline markup: {aios} renders the aios wordmark, **text** renders emphasis.
 // Blocks marked NEW are not on the live site yet and still need team approval:
-// navigation labels, the Stanford conference, the office address and the
-// architecture document link.
+// navigation labels, the Stanford conference, the office address, and (23 Dec
+// 2026) the Personal Data Node focus: hero, why-now strip, DID and answers
+// blocks, data statement, COOV note. The node page's copy is content/node.ts.
 
 export type Locale = "en" | "ko" | "zh";
 export const locales: Locale[] = ["en", "ko", "zh"];
@@ -14,11 +15,11 @@ export const htmlLang: Record<Locale, string> = { en: "en", ko: "ko", zh: "zh-Ha
 export const deviceKeys = ["seniors", "children", "fans", "sports", "pets", "wellness", "gamers", "business"] as const;
 export const mockupKeys = ["tv", "fridge", "watch", "car", "glasses", "xr"] as const;
 export const serviceKeys = ["finance", "contact-center", "healthcare", "insurance", "commerce"] as const;
-// the 60-second keynote film, hosted on R2 (newnal-media bucket)
+// the 55-second film, hosted on R2 (newnal-media bucket)
 export const heroVideo = {
-  src: "https://pub-b813a4149fe84563962d1bb450855eb6.r2.dev/video/newnal-aios-60s.mp4",
-  poster: "https://pub-b813a4149fe84563962d1bb450855eb6.r2.dev/video/newnal-aios-60s-poster.jpg",
-  seconds: 60,
+  src: "https://pub-b813a4149fe84563962d1bb450855eb6.r2.dev/video/newnal-go-first-v4.mp4",
+  poster: "https://pub-b813a4149fe84563962d1bb450855eb6.r2.dev/video/newnal-go-first-v4-poster.jpg",
+  seconds: 55,
 } as const;
 export const partnerLogos = [
   { key: "kdca", alt: "KDCA" },
@@ -81,16 +82,37 @@ export const founder = [{ name: "YT Kim", role: "Founder, Newnal", photo: "/n/im
 
 const en = {
   meta: {
-    title: "Newnal — AI device foundry",
-    description: "Newnal Inc. — The foundry building AI devices for every business, powered by its own operating system, aios.",
+    title: "Newnal — Personal Data Node and aios for AI services and devices", // NEW
+    description: "Newnal builds the Personal Data Node and the AI operating system aios. Companies build AI services and devices on data customers permit, without collecting it in their existing systems.", // NEW
   },
-  nav: { aios: "aios", ways: "Build", data: "Data", proof: "Proof", partners: "Partners", contact: "Contact", cta: "Partnership inquiries", menu: "Menu", language: "Language" },
+  nav: { aios: "aios", ways: "Build", data: "Data Node", proof: "Proof", partners: "Partners", contact: "Contact", cta: "Partnership inquiries", menu: "Menu", language: "Language" },
   hero: {
-    title: "Now any company can build AI devices and services on personal data, with each person's permission.",
-    lede: "Newnal's AI operating system, {aios}, keeps personal data with the people it belongs to. Build new AI devices, run it on existing ones, or connect the services you already have.",
-    cta: "Learn more",
+    title: "Build AI products and services without storing your customers' sensitive data.", // NEW
+    // the same words, line by line; {braces} turn into each value as its lock opens
+    swap: {
+      lines: ["Build AI products and services", "without storing your customers'", "{sensitive data.}"],
+      values: [{ text: "010-1234-5678." }, { text: "1994-03-21." }, { text: "120/80 mmHg." }] as { text: string; tail?: string }[],
+    },
+    lede: "Each customer gets a Personal Data Node, registered under their own digital ID (DID). Your service works with what they permit. Start with the apps and services you already run.", // NEW
+    cta: "See how the node works", // NEW
     video: "Watch video",
     videoTitle: "Newnal aios keynote film",
+  },
+  // NEW: Korean law and leak figures, each with its source (docs/content.md)
+  why: {
+    title: "Why companies are asking now",
+    lede: "In Korea, holding customer data became a question for the CEO.",
+    items: [
+      { figure: "CEO", text: "Since 11 September 2026, Korean law names the CEO or business owner as finally responsible for protecting personal data." },
+      { figure: "10%", text: "The maximum fine is now up to 10% of total revenue in the most serious cases. The usual cap is 3%." },
+      { figure: "1,508", text: "Data leak reports filed in Korea from January to November 2026 (provisional). In all of 2025 there were 447." },
+    ],
+    sources: "Sources",
+    links: [
+      { href: "https://www.korea.kr/news/policyNewsView.do?newsId=148960564", label: "Korean government" },
+      { href: "https://datalaw.kr/guides/pipa-2026-amendment/", label: "Guide to the 2026 amendment" },
+      { href: "https://www.dt.co.kr/article/12101494", label: "Leak figures, Digital Times" },
+    ],
   },
   ways: {
     title: "{aios} for AI Devices and AI Services",
@@ -152,10 +174,45 @@ const en = {
     p1: "Collecting personal data on company servers brings responsibility for storage, breaches, and regulation. That is why AI devices and services that use personal data have not existed until now.",
     p2: "Companies can use customer-authorized data **without directly storing sensitive personal information**. Each Personal Data Node connects first-party data with authorized external data, while ownership and access records can be verified on a public ledger.",
     p3: "Personal Data Nodes are independent of any specific cloud or AI model. They can be freely migrated across clouds, allowing various AI models to **securely access data with user permission**.",
-    statement: "Companies gain the value of personalization without taking on responsibility for the data.",
+    statement: "Personalization, without another customer database.", // NEW
     doc: "View Newnal Personal Data Node Tech Document",
-    // NEW: the architecture document is live on newnal.com but not linked from the page.
-    arch: "Personal Data Management Architecture",
+    docShort: "Personal Data Node paper", // NEW
+    page: "How the Personal Data Node works", // NEW
+    swap: { // NEW: the node's "temporary identifier" (Tech paper 2 and 3) applied to a phone number
+      title: "A placeholder in your database. The real number with your customer.",
+      body: "Your database keeps a random placeholder instead of the phone number. When a job needs the real one, your service asks and the customer decides.",
+      today: "Today", node: "With a node", view: "What the database holds",
+      db: "Company database", home: "Customer's node", empty: "Nothing here yet",
+      ask: "Delivery asks for", item: "Phone number", scope: "For this delivery only", allow: "Allow", stop: "Stop",
+      sees: "Delivery sees", waiting: "Waiting for the customer", ended: "Access ended",
+      breach: "Try a break-in", again: "Reset", loot: "What the attacker gets",
+      lootToday: "Three real phone numbers.", lootNode: "Three placeholders. No phone numbers.",
+      line: "What you don't hold can't leak from you.",
+    },
+    did: { // NEW
+      title: "Your DID says who you are. Your key proves it.",
+      body: "A DID (decentralized identifier) is a digital ID that belongs to the person, not to a company account. It works together with keys that prove it is yours.",
+      cols: ["DID", "Key"],
+      rows: [
+        ["What it is", "Your digital ID", "Your proof"],
+        ["Who can see it", "Public. It holds no real name.", "Private. Your device holds the recovery key."],
+        ["What it does", "Your node is registered under it", "Proves the DID is yours, and lets you move your node or recover your DID"],
+      ],
+    },
+    answers: { // NEW, illustrative examples except the age check, which is from the Tech paper
+      title: "Your service gets what it needs. The rest stays in the node.",
+      body: "The customer approves each scope of data separately. The node checks the request, then sends only what was approved.",
+      asks: "Your service asks", gets: "It receives", stays: "Stays in the node",
+      rows: [
+        { key: "Health coaching", ask: "How active was this member this week?", get: "A weekly summary", stay: "The daily activity log" },
+        { key: "Insurance claims", ask: "Which documents support this claim?", get: "The documents for this claim", stay: "The rest of the medical history" },
+        { key: "Employee checkups", ask: "Is this year's checkup done?", get: "Done", stay: "The test results" },
+        { key: "Finance", ask: "Is income above the threshold?", get: "Yes", stay: "The income records" },
+        { key: "Age checks", ask: "Is this customer an adult?", get: "Yes", stay: "The date of birth" },
+        { key: "Contact center", ask: "Where should this order go?", get: "An address, with a temporary ID", stay: "The customer's name" },
+      ],
+      note: "Examples of what a service can define. Each one needs the customer's permission.",
+    },
     serverLabel: "Company server",
     nodeLabel: "Personal Data Nodes",
   },
@@ -164,6 +221,7 @@ const en = {
     coovNote: "(COVID-19 vaccine pass)",
     coovTitle: "The world's largest blockchain-based public service",
     coovBody: "Adopted by the Korean government as its blockchain-based vaccine verification service, running its own infrastructure-blockchain technology reliably at national scale.",
+    coovNode: "COOV proved DIDs, verifiable credentials and the public ledger in daily national use. The Personal Data Node is built on top of them.", // NEW
     stats: [
       { value: 43, suffix: "M+", unit: "", label: "users" },
       { value: 30, suffix: "M", unit: "/day", label: "verifications" },
@@ -235,7 +293,7 @@ const en = {
       { name: "Integration with Existing Devices", partner: ["Device and existing operating system", "Service operations"], newnal: ["{aios} layer", "Personal Data Node"] },
       { name: "Integration with Existing Services", partner: ["App and service operations", "Customer relationships"], newnal: ["{aios} data layer (Personal Data Node + InfraBlockchain)", "Optional: AI Interface and Agent Place"] },
     ],
-    p1: "With any approach, revenue and the customer relationship belong to the partner. Because data lives in the customer's Personal Data Node, partners carry no storage, breach, or compliance burden — and build services with all the data customers permit.",
+    p1: "With any approach, revenue and the customer relationship belong to the partner. Because data lives in the customer's Personal Data Node, partners build services with the data customers permit, without piling up personal data in their existing systems.",
     p2: "{aios} works alongside existing operating systems, AI models, and clouds — it doesn't replace them.",
   },
   contact: {
@@ -260,16 +318,36 @@ export type LandingCopy = typeof en;
 
 const ko: LandingCopy = {
   meta: {
-    title: "Newnal — AI 디바이스 파운드리",
-    description: "Newnal은 자체 AI 운영체제 aios로 모든 기업을 위한 AI 디바이스를 만드는 파운드리입니다.",
+    title: "Newnal — AI 서비스와 디바이스를 위한 퍼스널 데이터 노드와 aios", // NEW
+    description: "Newnal은 퍼스널 데이터 노드와 AI 운영체제 aios를 만듭니다. 기업은 기존 시스템에 개인 데이터를 모으지 않고, 고객이 허락한 데이터로 AI 서비스와 디바이스를 만듭니다.", // NEW
   },
-  nav: { aios: "aios", ways: "만드는 방식", data: "데이터", proof: "검증", partners: "파트너", contact: "문의", cta: "파트너십 문의", menu: "메뉴", language: "언어" },
+  nav: { aios: "aios", ways: "만드는 방식", data: "데이터 노드", proof: "검증", partners: "파트너", contact: "문의", cta: "파트너십 문의", menu: "메뉴", language: "언어" },
   hero: {
-    title: "이제 어느 기업이든 고객 데이터를 활용한 AI 디바이스와 AI 서비스를 만들 수 있습니다.",
-    lede: "Newnal의 자체 AI 운영체제인 {aios}는 개인 데이터 관리를 담당하고, 새 디바이스 개발, 기존 디바이스 탑재, 그리고 기존 서비스 연동까지 지원합니다.",
-    cta: "더 알아보기",
+    title: "고객 개인정보를 쌓지 않고, AI 제품·서비스를 만드세요.", // NEW
+    swap: {
+      lines: ["{고객 개인정보}를 쌓지 않고,", "AI 제품·서비스를 만드세요."],
+      values: [{ text: "010-1234-5678", tail: "을" }, { text: "1994-03-21", tail: "을" }, { text: "120/80 mmHg", tail: "를" }],
+    },
+    lede: "고객마다 자신의 디지털 신원(DID)으로 등록된 퍼스널 데이터 노드를 갖습니다. 기업의 서비스는 고객이 허락한 데이터만 활용합니다. 지금 운영하는 앱과 서비스에서 시작하세요.", // NEW
+    cta: "노드 작동 방식 보기", // NEW
     video: "Watch video",
     videoTitle: "Newnal aios 키노트 영상",
+  },
+  // NEW
+  why: {
+    title: "왜 지금, 고객 데이터인가",
+    lede: "고객 데이터를 보관하는 일은 이제 대표이사의 책임입니다.",
+    items: [
+      { figure: "CEO", text: "2026년 9월 11일부터 개인정보 보호법은 사업주 또는 대표자를 개인정보 보호의 최종 책임자로 정합니다." },
+      { figure: "10%", text: "가장 중대한 위반에는 전체 매출액의 최대 10%까지 과징금이 부과됩니다. 일반 상한은 3%입니다." },
+      { figure: "1,508", text: "2026년 1~11월 국내 개인정보 유출 신고 건수(잠정)입니다. 2025년 한 해는 447건이었습니다." },
+    ],
+    sources: "출처",
+    links: [
+      { href: "https://www.korea.kr/news/policyNewsView.do?newsId=148960564", label: "정부 발표" },
+      { href: "https://datalaw.kr/guides/pipa-2026-amendment/", label: "2026 개정법 안내" },
+      { href: "https://www.dt.co.kr/article/12101494", label: "유출 통계, 디지털타임스" },
+    ],
   },
   ways: {
     title: "{aios}로 만드는 AI 디바이스와 AI 서비스",
@@ -331,9 +409,45 @@ const ko: LandingCopy = {
     p1: "개인 데이터를 기업 서버로 모으면 보관·유출·규제의 책임이 생깁니다. 개인 데이터를 활용하는 AI 디바이스와 서비스가 지금까지 없었던 이유입니다.",
     p2: "기업은 **민감한 개인 데이터를 직접 보관하지 않고**, 고객이 허락한 데이터만 활용합니다. 개인별 노드에 보관된 데이터는 기업이 직접 수집한 데이터와 외부 데이터를 연결하며, 소유권과 접근 기록은 공개 원장에서 검증할 수 있습니다.",
     p3: "퍼스널 데이터 노드는 특정 클라우드나 AI 모델에 종속되지 않습니다. 자유롭게 이전할 수 있으며, 다양한 AI 모델이 **고객의 허락 아래 데이터를 안전하게 활용**합니다.",
-    statement: "기업은 개인화의 가치를 얻고 데이터의 책임은 지지 않습니다.",
+    statement: "고객 데이터베이스를 새로 만들지 않고도 개인화할 수 있습니다.", // NEW
     doc: "Newnal 퍼스널 데이터 노드 기술 문서 보기",
-    arch: "개인 데이터 관리 아키텍처",
+    docShort: "퍼스널 데이터 노드 기술 문서", // NEW
+    page: "퍼스널 데이터 노드 작동 방식", // NEW
+    swap: { // NEW
+      title: "데이터베이스에는 대체값만, 진짜 번호는 고객에게.",
+      body: "데이터베이스에는 전화번호 대신 무작위 대체값을 둡니다. 실제 번호가 필요한 업무가 생기면 서비스가 요청하고, 고객이 결정합니다.",
+      today: "지금", node: "노드 도입 후", view: "데이터베이스에 담긴 것",
+      db: "기업 데이터베이스", home: "고객의 노드", empty: "아직 비어 있습니다",
+      ask: "배송 서비스의 요청", item: "전화번호", scope: "이번 배송에만", allow: "허락", stop: "중지",
+      sees: "배송 서비스가 보는 번호", waiting: "고객의 허락을 기다리는 중", ended: "접근이 끝났습니다",
+      breach: "침입해 보기", again: "처음으로", loot: "공격자가 가져가는 것",
+      lootToday: "실제 전화번호 3개.", lootNode: "대체값 3개. 전화번호는 없습니다.",
+      line: "보관하지 않으면, 유출될 것도 없습니다.",
+    },
+    did: { // NEW
+      title: "DID는 나를 나타내고, 키는 나임을 증명합니다.",
+      body: "DID(분산 식별자)는 회사 계정이 아니라 본인에게 속한 디지털 신원입니다. 본인의 것임을 증명하는 키와 함께 작동합니다.",
+      cols: ["DID", "키"],
+      rows: [
+        ["무엇인가", "나의 디지털 신원", "나임을 증명하는 수단"],
+        ["누가 볼 수 있나", "공개됩니다. 실명은 담기지 않습니다.", "공개되지 않습니다. 복구키는 내 디바이스에 있습니다."],
+        ["하는 일", "내 노드가 이 DID로 등록됩니다", "DID가 내 것임을 증명하고, 노드를 옮기거나 DID를 복구합니다"],
+      ],
+    },
+    answers: { // NEW
+      title: "서비스는 필요한 것만 받고, 나머지는 노드에 남습니다.",
+      body: "고객은 데이터 범위마다 따로 허락합니다. 노드는 요청을 확인한 뒤 허락된 것만 보냅니다.",
+      asks: "서비스의 질문", gets: "받는 것", stays: "노드에 남는 것",
+      rows: [
+        { key: "건강 코칭", ask: "이 회원은 이번 주에 얼마나 활동했나요?", get: "주간 요약", stay: "매일의 활동 기록" },
+        { key: "보험금 청구", ask: "이번 청구에 필요한 서류는 무엇인가요?", get: "이번 청구 서류", stay: "나머지 진료 기록" },
+        { key: "임직원 건강검진", ask: "올해 검진을 마쳤나요?", get: "완료", stay: "검진 결과" },
+        { key: "금융", ask: "소득이 기준을 넘나요?", get: "예", stay: "소득 내역" },
+        { key: "연령 확인", ask: "성인인가요?", get: "예", stay: "생년월일" },
+        { key: "콘택트센터", ask: "이 주문은 어디로 보내나요?", get: "임시 식별자와 주소", stay: "고객 이름" },
+      ],
+      note: "서비스가 정할 수 있는 범위의 예시입니다. 모두 고객의 허락이 필요합니다.",
+    },
     serverLabel: "기업 서버",
     nodeLabel: "퍼스널 데이터 노드",
   },
@@ -342,6 +456,7 @@ const ko: LandingCopy = {
     coovNote: "(COVID-19 백신패스)",
     coovTitle: "세계 최대 규모의 블록체인 기반 서비스",
     coovBody: "대한민국 정부가 채택한 블록체인 기반 백신 증명 서비스로, 자체 개발한 인프라블록체인 기술이 국가 단위 대규모 운영에서도 안정적으로 작동함을 입증했습니다.",
+    coovNode: "COOV가 국가 규모로 검증한 것은 DID, 검증 가능 자격증명, 공개 원장입니다. 퍼스널 데이터 노드는 그 위에 만들었습니다.", // NEW
     stats: [
       { value: 4300, suffix: "만+", unit: "", label: "사용자 수" },
       { value: 3000, suffix: "만+", unit: "/일", label: "트랜잭션 발생 수" },
@@ -412,7 +527,7 @@ const ko: LandingCopy = {
       { name: "기존 디바이스와의 결합", partner: ["디바이스와 기존 운영체제", "서비스 운영"], newnal: ["{aios} 계층", "퍼스널 데이터 노드"] },
       { name: "기존 서비스와의 결합", partner: ["앱·서비스 운영", "고객 관계"], newnal: ["{aios} 데이터 계층 (퍼스널 데이터 노드 + 인프라블록체인)", "선택 시 AI 인터페이스와 에이전트 플레이스"] },
     ],
-    p1: "어느 방식이든 수익과 고객 관계는 파트너의 것입니다. 데이터는 고객의 퍼스널 데이터 노드에 있으므로, 파트너는 보관·유출·규제 부담 없이 고객이 허락한 데이터로 서비스를 만듭니다.",
+    p1: "어느 방식이든 수익과 고객 관계는 파트너의 것입니다. 데이터는 고객의 퍼스널 데이터 노드에 있으므로, 파트너는 기존 시스템에 개인 데이터를 쌓지 않고 고객이 허락한 데이터로 서비스를 만듭니다.",
     p2: "{aios}는 기존 운영체제·AI 모델·클라우드를 대체하지 않고 함께 사용합니다.",
   },
   contact: {
@@ -434,16 +549,36 @@ const ko: LandingCopy = {
 
 const zh: LandingCopy = {
   meta: {
-    title: "Newnal — AI 设备 Foundry",
-    description: "Newnal 是一家 AI 设备 Foundry，以自主研发的 AI 操作系统 aios 为基础，为企业制造专用 AI 设备。",
+    title: "Newnal — 面向 AI 服务与设备的个人数据节点与 aios", // NEW
+    description: "Newnal 打造个人数据节点与 AI 操作系统 aios。企业无需在现有系统中收集个人数据，即可基于客户授权的数据开发 AI 服务与设备。", // NEW
   },
-  nav: { aios: "aios", ways: "三种方式", data: "数据", proof: "验证", partners: "合作伙伴", contact: "联系", cta: "合作咨询", menu: "菜单", language: "语言" },
+  nav: { aios: "aios", ways: "三种方式", data: "数据节点", proof: "验证", partners: "合作伙伴", contact: "联系", cta: "合作咨询", menu: "菜单", language: "语言" },
   hero: {
-    title: "如今，任何企业都可以基于用户数据，开发 AI 设备并提供 AI 服务。",
-    lede: "Newnal 自主研发的 AI 操作系统 {aios} 负责管理个人数据，支持开发新设备、适配现有设备，并可与现有服务进行集成。",
-    cta: "了解更多",
+    title: "不存客户个人信息，也能做 AI 产品与服务。", // NEW
+    swap: {
+      lines: ["不存{客户个人信息}，", "也能做 AI 产品与服务。"],
+      values: [{ text: "010-1234-5678" }, { text: "1994-03-21" }, { text: "120/80 mmHg" }],
+    },
+    lede: "每位客户都拥有一个以自己的数字身份（DID）注册的个人数据节点，您的服务只使用客户授权的数据。可从现有 App 与服务开始。", // NEW
+    cta: "了解节点如何运作", // NEW
     video: "Watch video",
     videoTitle: "Newnal aios 发布会影片",
+  },
+  // NEW
+  why: {
+    title: "为什么是现在",
+    lede: "在韩国，保管客户数据已成为 CEO 的责任。",
+    items: [
+      { figure: "CEO", text: "自 2026 年 9 月 11 日起，韩国《个人信息保护法》明确企业主或代表人为个人信息保护的最终责任人。" },
+      { figure: "10%", text: "情节最严重时，罚款上限可达总营业额的 10%；一般上限为 3%。" },
+      { figure: "1,508", text: "2026 年 1 月至 11 月韩国个人信息泄露申报件数（暂定）。2025 年全年为 447 件。" },
+    ],
+    sources: "来源",
+    links: [
+      { href: "https://www.korea.kr/news/policyNewsView.do?newsId=148960564", label: "韩国政府公告" },
+      { href: "https://datalaw.kr/guides/pipa-2026-amendment/", label: "2026 年修订法指南" },
+      { href: "https://www.dt.co.kr/article/12101494", label: "泄露统计，韩国 Digital Times" },
+    ],
   },
   ways: {
     title: "{aios} 支持的 AI 设备与 AI 服务",
@@ -505,9 +640,45 @@ const zh: LandingCopy = {
     p1: "将个人数据集中存储在企业服务器上，企业就要承担数据保管、泄露及合规方面的责任。这也是运用个人数据的 AI 设备与服务至今未能出现的原因。",
     p2: "企业**无需直接保管敏感的个人数据**，只使用客户授权的数据。每个个人数据节点将企业自有数据与经授权的外部数据相连接，所有权与访问记录均可在公共账本上验证。",
     p3: "个人数据节点不依赖任何特定的云平台或 AI 模型，可在不同云平台之间自由迁移，让多种 AI 模型**在用户授权下安全地使用数据**。",
-    statement: "企业可以获得个性化服务带来的价值，而无需承担数据带来的责任。",
+    statement: "无需再建一个客户数据库，也能实现个性化。", // NEW
     doc: "查看 Newnal 个人数据节点技术文档",
-    arch: "个人数据管理架构",
+    docShort: "个人数据节点技术文档", // NEW
+    page: "个人数据节点如何运作", // NEW
+    swap: { // NEW
+      title: "数据库只存占位符，真实号码留在客户手中。",
+      body: "数据库中存放的不是电话号码，而是随机占位符。业务需要真实号码时，由服务提出请求，客户决定是否授权。",
+      today: "现在", node: "使用节点后", view: "数据库中的内容",
+      db: "企业数据库", home: "客户的节点", empty: "目前为空",
+      ask: "配送服务请求", item: "电话号码", scope: "仅限本次配送", allow: "授权", stop: "停止",
+      sees: "配送服务看到的号码", waiting: "等待客户授权", ended: "访问已结束",
+      breach: "模拟入侵", again: "重置", loot: "攻击者得到的内容",
+      lootToday: "3 个真实电话号码。", lootNode: "3 个占位符，没有电话号码。",
+      line: "不保存，就无从泄露。",
+    },
+    did: { // NEW
+      title: "DID 表明您是谁，密钥证明确实是您。",
+      body: "DID（去中心化标识符）是属于本人、而非企业账户的数字身份。它与证明其属于您的密钥一同使用。",
+      cols: ["DID", "密钥"],
+      rows: [
+        ["是什么", "您的数字身份", "您的身份证明"],
+        ["谁能看到", "公开，不含真实姓名。", "不公开。恢复密钥保存在您的设备上。"],
+        ["有什么用", "您的节点以该 DID 注册", "证明该 DID 属于您，并可用于迁移节点或恢复 DID"],
+      ],
+    },
+    answers: { // NEW
+      title: "服务只得到所需内容，其余留在节点。",
+      body: "客户按数据范围分别授权。节点核验请求后，只发送获授权的内容。",
+      asks: "服务的提问", gets: "得到的内容", stays: "留在节点的内容",
+      rows: [
+        { key: "健康指导", ask: "这位会员本周的活动量如何？", get: "每周摘要", stay: "每日活动记录" },
+        { key: "保险理赔", ask: "本次理赔需要哪些材料？", get: "本次理赔材料", stay: "其余就诊记录" },
+        { key: "员工体检", ask: "今年的体检完成了吗？", get: "已完成", stay: "体检结果" },
+        { key: "金融", ask: "收入是否超过标准？", get: "是", stay: "收入明细" },
+        { key: "年龄验证", ask: "这位客户是成年人吗？", get: "是", stay: "出生日期" },
+        { key: "客服中心", ask: "这个订单应寄往哪里？", get: "临时标识符与地址", stay: "客户姓名" },
+      ],
+      note: "以上为服务可自行定义的示例，每一项都需要客户授权。",
+    },
     serverLabel: "企业服务器",
     nodeLabel: "个人数据节点",
   },
@@ -516,6 +687,7 @@ const zh: LandingCopy = {
     coovNote: "（新冠疫苗通行证）",
     coovTitle: "全球规模最大的区块链公共服务",
     coovBody: "作为韩国政府采用的区块链疫苗接种凭证服务，COOV 证明了自主研发的 InfraBlockchain 技术能够在全国范围的大规模应用中稳定运行。",
+    coovNode: "COOV 在全国规模上验证的是 DID、可验证凭证与公共账本。个人数据节点正是建立在这些技术之上。", // NEW
     stats: [
       { value: 4300, suffix: "万+", unit: "", label: "用户数" },
       { value: 3000, suffix: "万+", unit: "/日", label: "交易发生次数" },
@@ -586,7 +758,7 @@ const zh: LandingCopy = {
       { name: "与现有设备结合", partner: ["设备与原有操作系统", "服务运营"], newnal: ["{aios} 层", "个人数据节点"] },
       { name: "与现有服务结合", partner: ["App 与服务运营", "客户关系"], newnal: ["{aios} 数据层（个人数据节点 + InfraBlockchain）", "可选：AI Interface 与 Agent Place"] },
     ],
-    p1: "无论采用哪种方式，收入与客户关系都归合作伙伴所有。数据保存在客户的个人数据节点中，合作伙伴无需承担存储、泄露与合规负担，即可运用客户授权的数据打造服务。",
+    p1: "无论采用哪种方式，收入与客户关系都归合作伙伴所有。数据保存在客户的个人数据节点中，合作伙伴无需在现有系统中积累个人数据，即可运用客户授权的数据打造服务。",
     p2: "{aios} 不取代现有的操作系统、AI 模型与云平台，而是与之协同使用。",
   },
   contact: {
