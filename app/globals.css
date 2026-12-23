@@ -315,7 +315,7 @@
   font-size: clamp(2.6rem, 5vw, 5.2rem);
 }
 /* phones: each half of the Korean and Chinese headlines fits on one line */
-@media (max-width: 639px) { :lang(ko) .hero-title, :lang(zh) .hero-title { font-size: clamp(1.55rem, 8.1vw, 2.1rem); } }
+@media (max-width: 639px) { :lang(ko) .hero-title, :lang(zh) .hero-title { font-size: clamp(1.65rem, 8.5vw, 2.2rem); } }
 
 @keyframes gather { 0%, 100% { transform: scale(1); opacity: .9 } 50% { transform: scale(.55); opacity: .5 } }
 @keyframes ripple { 0% { transform: scale(.6); opacity: .9 } 100% { transform: scale(1.5); opacity: 0 } }

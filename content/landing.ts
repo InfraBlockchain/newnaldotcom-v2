@@ -87,10 +87,10 @@ const en = {
   },
   nav: { aios: "aios", ways: "Build", data: "Data Node", proof: "Proof", partners: "Partners", contact: "Contact", cta: "Partnership inquiries", menu: "Menu", language: "Language" },
   hero: {
-    title: "Build AI products and services without storing your customers' sensitive data.", // NEW
+    title: "Build products and services without storing your customers' sensitive data.", // NEW
     // the same words, line by line; {braces} turn into each value as its lock opens
     swap: {
-      lines: ["Build AI products and services", "without storing your customers'", "{sensitive data.}"],
+      lines: ["Build products and services", "without storing your customers'", "{sensitive data.}"],
       values: [{ text: "010-1234-5678." }, { text: "1994-03-21." }, { text: "120/80 mmHg." }] as { text: string; tail?: string }[],
     },
     lede: "Each customer gets a Personal Data Node, registered under their own digital ID (DID). Your service works with what they permit. Start with the apps and services you already run.", // NEW
@@ -323,9 +323,9 @@ const ko: LandingCopy = {
   },
   nav: { aios: "aios", ways: "만드는 방식", data: "데이터 노드", proof: "검증", partners: "파트너", contact: "문의", cta: "파트너십 문의", menu: "메뉴", language: "언어" },
   hero: {
-    title: "고객 개인정보를 쌓지 않고, AI 제품·서비스를 만드세요.", // NEW
+    title: "고객 개인정보를 쌓지 않고, 제품과 서비스를 만드세요.", // NEW
     swap: {
-      lines: ["{고객 개인정보}를 쌓지 않고,", "AI 제품·서비스를 만드세요."],
+      lines: ["{고객 개인정보}를 쌓지 않고,", "제품과 서비스를 만드세요."],
       values: [{ text: "010-1234-5678", tail: "을" }, { text: "1994-03-21", tail: "을" }, { text: "120/80 mmHg", tail: "를" }],
     },
     lede: "고객마다 자신의 디지털 신원(DID)으로 등록된 퍼스널 데이터 노드를 갖습니다. 기업의 서비스는 고객이 허락한 데이터만 활용합니다. 지금 운영하는 앱과 서비스에서 시작하세요.", // NEW
@@ -554,9 +554,9 @@ const zh: LandingCopy = {
   },
   nav: { aios: "aios", ways: "三种方式", data: "数据节点", proof: "验证", partners: "合作伙伴", contact: "联系", cta: "合作咨询", menu: "菜单", language: "语言" },
   hero: {
-    title: "不存客户个人信息，也能做 AI 产品与服务。", // NEW
+    title: "不存客户个人信息，也能打造产品与服务。", // NEW
     swap: {
-      lines: ["不存{客户个人信息}，", "也能做 AI 产品与服务。"],
+      lines: ["不存{客户个人信息}，", "也能打造产品与服务。"],
       values: [{ text: "010-1234-5678" }, { text: "1994-03-21" }, { text: "120/80 mmHg" }],
     },
     lede: "每位客户都拥有一个以自己的数字身份（DID）注册的个人数据节点，您的服务只使用客户授权的数据。可从现有 App 与服务开始。", // NEW
